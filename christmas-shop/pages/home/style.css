@@ -1,7 +1,17 @@
 /* colors */
 /* space */
 /* fonts */
-.header-wrapper a p {
+.hero div h1 {
+  font-family: Montserrat;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5; /* 3rem */
+  letter-spacing: 0.36rem;
+  text-transform: uppercase;
+}
+
+.hero div a button, .header-nav-list li a, .header-logo p {
   font-family: Montserrat;
   font-size: 0.75rem;
   font-style: normal;
@@ -12,13 +22,105 @@
   text-transform: uppercase;
 }
 
-/* header */
-.header-wrapper a {
-  display: flex;
-  padding: var(--Space-8, 0.5rem) var(--Space-20, 1.25rem);
-  align-items: center;
-  gap: var(--Space-8, 0.5rem);
+.hero div p {
+  font-family: Allura;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  /* 1.5rem */
+  letter-spacing: 0.075rem;
 }
-.header-wrapper a p {
+
+body {
+  padding: 0;
+  margin: 0;
+}
+
+/* header */
+.header-logo {
+  display: flex;
+  padding: 0.5rem 1.25rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.header-logo p {
   color: var(--Dark, #181C29);
+}
+
+.header-nav-list {
+  display: flex;
+  padding: 0rem;
+  align-items: center;
+  gap: 0.5rem;
+  flex-direction: row;
+}
+.header-nav-list li {
+  display: flex;
+  padding: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 0rem;
+  text-decoration: none;
+}
+.header-nav-list li a {
+  color: var(--Dark, #181C29);
+  text-decoration: none;
+}
+
+.header-wrapper {
+  display: flex;
+  max-width: 79.75rem;
+  padding: 0.75rem 0rem;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  background-color: #fff;
+  padding: 0rem 82px;
+}
+
+/* hero section */
+.hero {
+  border-radius: 1.25rem 1.25rem 0rem 0rem;
+  background: url(../../assets/images/bg-snow.png), url(../../assets/images/bg-ball.png), #ff4646;
+  background-repeat: no-repeat no-repeat;
+  background-size: 100% auto;
+  display: flex;
+  padding: 3.75rem 0.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0rem;
+  align-self: stretch;
+  padding: 0rem 82px;
+}
+.hero div {
+  display: flex;
+  max-width: 26.625rem;
+  padding: 3.75rem 0rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: stretch;
+}
+.hero div p {
+  color: #fff;
+  text-align: center;
+}
+.hero div h1 {
+  align-self: stretch;
+  color: #fff;
+  text-align: center;
+}
+.hero div a button {
+  display: flex;
+  padding: 1.25rem 2rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0rem;
+  border-radius: 1.25rem;
+  background: #181c29;
+  color: #fff;
+  text-align: center;
 }/*# sourceMappingURL=style.css.map */
