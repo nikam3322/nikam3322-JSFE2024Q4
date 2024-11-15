@@ -23,12 +23,39 @@ $--Space-60 : 3.75rem;
 
 
 /* fonts */
+
+// MontserratRegular
+@font-face {
+    font-family: 'MontserratRegular';
+    font-weight: 400;
+    font-style: normal;
+    src: url("../../assets/fonts/Montserrat-VariableFont.ttf") format('truetype');
+}
+
+// MontserratSemiBold
+@font-face {
+    font-family: 'MontserratSemiBold';
+    font-weight: 600;
+    font-style: normal;
+    src: url("../../assets/fonts/Montserrat-VariableFont.ttf") format('truetype');
+}
+
+//AlluraRegular
+
+@font-face {
+    font-family: 'AlluraRegular';
+    font-weight: 400;
+    font-style: normal;
+    src: url("../../assets/fonts/Allura-Regular.ttf") format('truetype');
+}
+
 %header1 {
     font-family: Montserrat;
     font-size: 2rem;
     font-style: normal;
     font-weight: 600;
-    line-height: 1.5; /* 3rem */
+    line-height: 1.5;
+    /* 3rem */
     letter-spacing: 0.36rem;
     text-transform: uppercase;
 }
@@ -225,8 +252,52 @@ body {
     }
 }
 
-// /* about section */
-.about-container {
-
+/* about section */
+.about {
+    background: url(../../assets/images/bg-snow.png), $--primary;
+    display: flex;
+    justify-content: center;
+    padding: $--Space-60 $--Space-8;
 }
 
+.about-container {
+    border-radius: 1.25rem;
+    background: $--static-white;
+    display: flex;
+    max-width: 79.75rem;
+    padding: $--Space-0;
+    align-items: center;
+    gap: $--Space-0;
+    flex: 1 0 0;
+    justify-content: space-between;
+}
+
+.about-container-text {
+    display: flex;
+    max-width: 26.625rem;
+    padding: $--Space-60 $--Space-60;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: $--Space-20;
+    align-self: stretch;
+
+
+    h2 {
+        color: var(--Dark, #181C29);
+        align-self: stretch;
+        @extend %header2
+    }
+
+    p.caption {
+        align-self: stretch;
+        color: var(--Primary, #FF4646);
+        @extend %caption;
+    }
+
+    p.about-paragraph {
+        color: var(--Dark, #181C29);
+        align-self: stretch;
+        @extend %paragraph;
+    }
+}

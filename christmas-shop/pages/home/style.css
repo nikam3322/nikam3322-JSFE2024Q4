@@ -1,14 +1,53 @@
 /* colors */
 /* space */
 /* fonts */
+@font-face {
+  font-family: "MontserratRegular";
+  font-weight: 400;
+  font-style: normal;
+  src: url("../../assets/fonts/Montserrat-VariableFont.ttf") format("truetype");
+}
+@font-face {
+  font-family: "MontserratSemiBold";
+  font-weight: 600;
+  font-style: normal;
+  src: url("../../assets/fonts/Montserrat-VariableFont.ttf") format("truetype");
+}
+@font-face {
+  font-family: "AlluraRegular";
+  font-weight: 400;
+  font-style: normal;
+  src: url("../../assets/fonts/Allura-Regular.ttf") format("truetype");
+}
 .hero div h1 {
   font-family: Montserrat;
   font-size: 2rem;
   font-style: normal;
   font-weight: 600;
-  line-height: 1.5; /* 3rem */
+  line-height: 1.5;
+  /* 3rem */
   letter-spacing: 0.36rem;
   text-transform: uppercase;
+}
+
+.about-container-text h2 {
+  font-family: Montserrat;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.52;
+  /* 2.28rem */
+  letter-spacing: 0.24rem;
+  text-transform: uppercase;
+}
+
+.about-container-text p.about-paragraph {
+  font-family: Montserrat;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.48;
+  /* 1.48rem */
 }
 
 .hero div a button, .header-nav-list li a, .header-logo p {
@@ -22,7 +61,7 @@
   text-transform: uppercase;
 }
 
-.hero div p {
+.about-container-text p.caption, .hero div p {
   font-family: Allura;
   font-size: 1.5rem;
   font-style: normal;
@@ -123,4 +162,47 @@ body {
   background: #181c29;
   color: #fff;
   text-align: center;
+}
+
+/* about section */
+.about {
+  background: url(../../assets/images/bg-snow.png), #ff4646;
+  display: flex;
+  justify-content: center;
+  padding: 3.75rem 0.5rem;
+}
+
+.about-container {
+  border-radius: 1.25rem;
+  background: #fff;
+  display: flex;
+  max-width: 79.75rem;
+  padding: 0rem;
+  align-items: center;
+  gap: 0rem;
+  flex: 1 0 0;
+  justify-content: space-between;
+}
+
+.about-container-text {
+  display: flex;
+  max-width: 26.625rem;
+  padding: 3.75rem 3.75rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.25rem;
+  align-self: stretch;
+}
+.about-container-text h2 {
+  color: var(--Dark, #181C29);
+  align-self: stretch;
+}
+.about-container-text p.caption {
+  align-self: stretch;
+  color: var(--Primary, #FF4646);
+}
+.about-container-text p.about-paragraph {
+  color: var(--Dark, #181C29);
+  align-self: stretch;
 }/*# sourceMappingURL=style.css.map */
