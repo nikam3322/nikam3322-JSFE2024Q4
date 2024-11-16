@@ -301,3 +301,169 @@ body {
         @extend %paragraph;
     }
 }
+
+/* slider section */
+
+.slider {
+    background: url(../../assets/images/bg-snow.png), $--primary;
+    display: flex;
+    gap: $--Space-20;
+    flex-direction: column;
+    padding: $--Space-60 5.125rem;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $--Space-20;
+    flex-direction: column;
+    max-width: 79.75rem;
+    padding: $--Space-0;
+    align-self: stretch;
+}
+
+.slider-container-text {
+    p {
+        color: $--static-white;
+        text-align: center;
+        align-self: stretch;
+        @extend %caption;
+    }
+
+    h2 {
+        color: $--static-white;
+        text-align: center;
+        align-self: stretch;
+        @extend %header2;
+    }
+}
+
+.slider-container-row {
+    display: flex;
+    padding: $--Space-0;
+    align-items: center;
+    gap: $--Space-20;
+    overflow: hidden;
+    position: relative;
+    flex-flow: row nowrap;
+    left: 360px;
+
+    p {
+        color: $--static-white;
+        text-align: center;
+        @extend %slider-text;
+    }
+
+    img {
+        width: 12.5rem;
+        height: 12.5rem;
+        flex-shrink: 0;
+        border-radius: 1.25rem;
+    }
+}
+
+
+.slider-buttons {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: $--Space-20;
+
+    button {
+        display: flex;
+        width: 3.5rem;
+        height: 3.5rem;
+        padding: var(--Space-0, 0rem);
+        justify-content: center;
+        align-items: center;
+        gap: var(--Space-0, 0rem);
+        border-radius: 1.25rem;
+        border: 1px solid var(--Static-White-40, rgba(255, 255, 255, 0.40));
+        background: none;
+    }
+}
+
+
+/* Best-gifts section */
+
+.best-gifts {
+    display: flex;
+    max-width: 79.75rem;
+    padding: $--Space-60 5.125rem;
+    flex-direction: column;
+    align-items: center;
+    gap: $--Space-20;
+    align-self: stretch;
+    background: url(../../assets/images/bg-snow.png), $--primary;
+
+    .best-gifts-text {
+        p {
+            color: $--static-white;
+            text-align: center;
+            align-self: stretch;
+            @extend %caption;
+        }
+
+        h2 {
+            color: $--static-white;
+            text-align: center;
+            align-self: stretch;
+            @extend %header2;
+        }
+    }
+
+    .best-gifts-cards {
+        display: flex;
+        padding: $--Space-0;
+        justify-content: center;
+        align-items: flex-start;
+        align-content: flex-start;
+        gap: $--Space-12;
+        align-self: stretch;
+        flex-wrap: wrap;
+
+        //card
+        .card {
+            display: flex;
+            padding: $--Space-0;
+            flex-direction: column;
+            align-items: center;
+            gap: $--Space-0;
+            border-radius: 1.25rem;
+            background: $--content-background;
+            width: 19.375rem;
+            height: 21.375rem;
+
+            img {
+                width: 19.375rem;
+                height: 14.375rem;
+            }
+
+            //text-card
+            .card-text {
+                display: flex;
+                padding: $--Space-20;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: $--Space-8;
+                flex: 1 0 0;
+                align-self: stretch;
+                border-radius: 1.25rem;
+                background: $--static-white;
+
+                h4 {
+                    color: $--tag-purple;
+                    @extend %header4;
+                }
+
+                h3 {
+                    color: $--dark;
+                    @extend %header3;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                }
+            }
+        }
+    }
+}
