@@ -30,7 +30,7 @@
   text-transform: uppercase;
 }
 
-.best-gifts .best-gifts-text h2, .slider-container-text h2, .about-container-text h2 {
+.cta .cta-wrapper .cta-container .cta-caption-timer .new-year-timer .timer-item .timer-item-number h2, .cta .cta-wrapper .cta-container .cta-title h2, .best-gifts .best-gifts-text h2, .slider-container-text h2, .about-container-text h2 {
   font-family: Montserrat;
   font-size: 1.5rem;
   font-style: normal;
@@ -52,7 +52,7 @@
   text-transform: uppercase;
 }
 
-.best-gifts .best-gifts-cards .card .card-text h4 {
+.cta .cta-wrapper .cta-container .cta-caption-timer .new-year-timer .timer-item .timer-item-title h4, .best-gifts .best-gifts-cards .card .card-text h4 {
   font-family: Montserrat;
   font-size: 0.75rem;
   font-style: normal;
@@ -72,7 +72,7 @@
   /* 1.48rem */
 }
 
-.hero div a button, .header-nav-list li a, .header-logo p {
+.cta .cta-wrapper .cta-container .cta-button button p, .hero div a button, .header-nav-list li a, .header-logo p {
   font-family: Montserrat;
   font-size: 0.75rem;
   font-style: normal;
@@ -83,7 +83,7 @@
   text-transform: uppercase;
 }
 
-.best-gifts .best-gifts-text p, .slider-container-text p, .about-container-text p.caption, .hero div p {
+.cta .cta-wrapper .cta-container .cta-caption-timer p, .best-gifts .best-gifts-text p, .slider-container-text p, .about-container-text p.caption, .hero div p {
   font-family: Allura;
   font-size: 1.5rem;
   font-style: normal;
@@ -100,6 +100,11 @@
   font-weight: 600;
   line-height: normal;
   text-transform: uppercase;
+}
+
+* {
+  padding: 0px;
+  margin: 0px;
 }
 
 body {
@@ -373,4 +378,98 @@ body {
   color: #181c29;
   text-overflow: ellipsis;
   overflow: hidden;
+}
+
+/* cta section */
+.cta {
+  background: url(../../assets/images/bg-forest.png), url(../../assets/images/bg-snow.png), #ff4646;
+  background-repeat: no-repeat no-repeat;
+  background-size: cover cover;
+  display: flex;
+  padding: 3.75rem 0.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0rem;
+  align-self: stretch;
+  border-radius: 0px 0px 20px 20px;
+}
+.cta .cta-wrapper {
+  display: flex;
+  max-width: 1276px;
+  padding: 3.75rem 0rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0rem;
+}
+.cta .cta-wrapper .cta-container {
+  display: flex;
+  max-width: 426px;
+  padding: 3.75rem 0rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  align-self: stretch;
+}
+.cta .cta-wrapper .cta-container .cta-title h2 {
+  color: #fff;
+  align-self: stretch;
+  text-align: center;
+}
+.cta .cta-wrapper .cta-container .cta-button button {
+  display: flex;
+  padding: 1.25rem 2rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0rem;
+  border-radius: 20px;
+  background-color: #181c29;
+}
+.cta .cta-wrapper .cta-container .cta-button button p {
+  text-align: center;
+  color: #fff;
+}
+.cta .cta-wrapper .cta-container .cta-caption-timer {
+  display: flex;
+  padding: 0rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: stretch;
+}
+.cta .cta-wrapper .cta-container .cta-caption-timer p {
+  align-self: stretch;
+  text-align: center;
+  color: #fff;
+}
+.cta .cta-wrapper .cta-container .cta-caption-timer .new-year-timer {
+  display: flex;
+  padding: 0.5rem 0.75rem 0.75rem 0.75rem;
+  align-items: center;
+  gap: 0rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.cta .cta-wrapper .cta-container .cta-caption-timer .new-year-timer .timer-item {
+  display: flex;
+  width: 80px;
+  padding: 0rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0rem;
+}
+.cta .cta-wrapper .cta-container .cta-caption-timer .new-year-timer .timer-item .timer-item-number h2 {
+  align-self: stretch;
+  text-align: center;
+  color: #fff;
+}
+.cta .cta-wrapper .cta-container .cta-caption-timer .new-year-timer .timer-item .timer-item-title h4 {
+  align-self: stretch;
+  color: #fff;
+  text-align: center;
+}
+.cta .cta-wrapper .cta-container .cta-caption-timer .new-year-timer .separator {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.4);
 }/*# sourceMappingURL=style.css.map */

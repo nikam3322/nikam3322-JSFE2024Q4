@@ -143,6 +143,10 @@ $--Space-60 : 3.75rem;
     text-transform: uppercase;
 }
 
+* {
+    padding: 0px;
+    margin: 0px;
+}
 
 body {
     padding: 0;
@@ -463,6 +467,132 @@ body {
                     text-overflow: ellipsis;
                     overflow: hidden;
                 }
+            }
+        }
+    }
+}
+
+
+/* cta section */
+
+.cta {
+    background: url(../../assets/images/bg-forest.png), url(../../assets/images/bg-snow.png), $--primary;
+    background-repeat: no-repeat no-repeat;
+    background-size: cover cover;
+    display: flex;
+    padding: $--Space-60 $--Space-8;
+    flex-direction: column;
+    align-items: center;
+    gap: $--Space-0;
+    align-self: stretch;
+    border-radius: 0px 0px 20px 20px;
+
+
+    .cta-wrapper {
+        display: flex;
+        max-width: 1276px;
+        padding: $--Space-60 $--Space-0;
+        flex-direction: column;
+        align-items: center;
+        gap: $--Space-0;
+
+
+
+        .cta-container {
+            display: flex;
+            max-width: 426px;
+            padding: $--Space-60 $--Space-0;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: $--Space-20;
+            align-self: stretch;
+
+            .cta-title {
+                h2 {
+                    color: $--static-white;
+                    align-self: stretch;
+                    text-align: center;
+                    @extend %header2;
+                }
+            }
+
+            .cta-button {
+                button {
+                    p {
+                        text-align: center;
+                        color: $--static-white;
+                        @extend %action-small;
+                    }
+
+                    display: flex;
+                    padding: $--Space-20 $--Space-32;
+                    justify-content: center;
+                    align-items: center;
+                    gap: $--Space-0;
+                    border-radius: 20px;
+                    background-color: $--dark;
+                }
+            }
+
+            .cta-caption-timer {
+                display: flex;
+                padding: $--Space-0;
+                flex-direction: column;
+                align-items: center;
+                gap: $--Space-8;
+                align-self: stretch;
+
+
+                p {
+                    align-self: stretch;
+                    text-align: center;
+                    color: $--static-white;
+                    @extend %caption;
+                }
+
+                .new-year-timer {
+                    display: flex;
+                    padding: $--Space-8 $--Space-12 $--Space-12 $--Space-12;
+                    align-items: center;
+                    gap: $--Space-0;
+                    border-radius: 20px;
+                    background: $--static-white-40;
+
+                    .timer-item {
+                        display: flex;
+                        width: 80px;
+                        padding: $--Space-0;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: $--Space-0;
+
+                        .timer-item-number {
+                            h2 {
+                                align-self: stretch;
+                                text-align: center;
+                                color: $--static-white;
+                                @extend %header2;
+                            }
+                        }
+
+                        .timer-item-title {
+                            h4 {
+                                align-self: stretch;
+                                color: $--static-white;
+                                text-align: center;
+                                @extend %header4;
+                            }
+                        }
+                    }
+
+                    .separator {
+                        width: 1px;
+                        height: 20px;
+                        background: $--static-white-40;
+                    }
+                }
+
             }
         }
     }
