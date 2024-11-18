@@ -533,7 +533,6 @@ body {
                 width: 19.375rem;
                 height: 14.375rem;
                 display: block;
-                padding: pps;
             }
 
             //text-card
@@ -613,11 +612,11 @@ body {
 
             .cta-button {
                 button {
-                    
-                        text-align: center;
-                        color: $--static-white;
-                        @extend %action-small;
-                
+
+                    text-align: center;
+                    color: $--static-white;
+                    @extend %action-small;
+
 
                     display: flex;
                     padding: $--Space-20 $--Space-32;
@@ -772,6 +771,7 @@ body {
         .caption {
             color: $--dark;
             text-align: center;
+            text-decoration: none;
             @extend %caption;
         }
 

@@ -442,7 +442,6 @@ body {
   width: 19.375rem;
   height: 14.375rem;
   display: block;
-  padding: pps;
 }
 .best-gifts .best-gifts-cards .card .card-text {
   display: flex;
@@ -625,6 +624,7 @@ body {
 .footer-container .rights .caption {
   color: #181c29;
   text-align: center;
+  text-decoration: none;
 }
 .footer-container .rights .socials {
   display: flex;
