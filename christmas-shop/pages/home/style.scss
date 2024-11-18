@@ -197,6 +197,17 @@ body {
         flex-direction: row;
         gap: $--Space-0;
         text-decoration: none;
+        border-radius: 0.75rem;
+
+        &:hover {
+            cursor: pointer;
+            background: $--primary-10;
+            transition: 1s;
+
+            a {
+                color: $--primary;
+            }
+        }
 
         a {
             color: var(--Dark, #181C29);
@@ -272,7 +283,13 @@ body {
             color: $--static-white;
             text-align: center;
             text-decoration: none;
-            @extend %action-small
+            @extend %action-small;
+
+            &:hover {
+                background: $--static-white;
+                color: $--dark;
+                transition: 1s;
+            }
         }
     }
 }
@@ -444,13 +461,29 @@ body {
     .button-right {
         button {
             border: 1px solid $--static-white;
+
+            &:hover {
+                cursor: pointer;
+                background: $--static-white;
+                transition: 1s;
+
+                svg {
+                    fill: $--primary;
+                }
+            }
         }
     }
 
     .button-left {
         button {
             border: 1px solid $--static-white-40;
+
+            &:hover {
+                cursor: initial;
+            }
         }
+
+
     }
 
     button {
@@ -463,6 +496,7 @@ body {
         gap: var(--Space-0, 0rem);
         border-radius: 1.25rem;
         background: none;
+
     }
 }
 
@@ -647,6 +681,12 @@ body {
                     border-radius: 20px;
                     background-color: $--dark;
                     border-width: 0px;
+
+                    &:hover {
+                        background: $--static-white;
+                        color: $--dark;
+                        transition: 1s;
+                    }
 
                 }
             }

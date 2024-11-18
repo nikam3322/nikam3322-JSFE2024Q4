@@ -162,6 +162,15 @@ body {
   flex-direction: row;
   gap: 0rem;
   text-decoration: none;
+  border-radius: 0.75rem;
+}
+.header-nav-list li:hover {
+  cursor: pointer;
+  background: rgba(255, 70, 70, 0.1);
+  transition: 1s;
+}
+.header-nav-list li:hover a {
+  color: #ff4646;
 }
 .header-nav-list li a {
   color: var(--Dark, #181C29);
@@ -228,6 +237,11 @@ body {
   color: #fff;
   text-align: center;
   text-decoration: none;
+}
+.hero .hero-container a:hover {
+  background: #fff;
+  color: #181c29;
+  transition: 1s;
 }
 
 /* about section */
@@ -376,8 +390,19 @@ body {
 .slider-buttons .button-right button {
   border: 1px solid #fff;
 }
+.slider-buttons .button-right button:hover {
+  cursor: pointer;
+  background: #fff;
+  transition: 1s;
+}
+.slider-buttons .button-right button:hover svg {
+  fill: #ff4646;
+}
 .slider-buttons .button-left button {
   border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.slider-buttons .button-left button:hover {
+  cursor: initial;
 }
 .slider-buttons button {
   display: flex;
@@ -528,6 +553,11 @@ body {
   border-radius: 20px;
   background-color: #181c29;
   border-width: 0px;
+}
+.cta .cta-wrapper .cta-container .cta-button a:hover {
+  background: #fff;
+  color: #181c29;
+  transition: 1s;
 }
 .cta .cta-wrapper .cta-container .cta-caption-timer {
   display: flex;

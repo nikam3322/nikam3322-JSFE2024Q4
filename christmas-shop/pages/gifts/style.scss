@@ -170,6 +170,14 @@ body {
     align-items: center;
     gap: $--Space-8;
     text-decoration: none;
+    border-radius: 0.25rem;
+
+    &:hover {
+        background-color: $--primary-10;
+        transition: 1s;
+        cursor: pointer;
+
+    }
 
     p {
         color: var(--Dark, #181C29);
@@ -192,10 +200,24 @@ body {
         flex-direction: row;
         gap: $--Space-0;
         text-decoration: none;
+        border-radius: 0.75rem;
+
+        &:hover {
+            cursor: pointer;
+            background: $--primary-10;
+            transition: 1s;
+
+            a {
+                color: $--primary;
+            }
+        }
 
         &.active {
-            border-radius: 0.75rem;
             background: $--primary-10;
+
+            a {
+                color: $--primary;
+            }
         }
 
         a {
@@ -281,6 +303,12 @@ body {
                 align-items: center;
                 gap: $--Space-0;
                 border-radius: 12px;
+
+                &:hover {
+                    background: $--static-white-20;
+                    transition: 1s;
+                    cursor: pointer;
+                }
 
                 &.active {
                     background: $--static-white-20;
