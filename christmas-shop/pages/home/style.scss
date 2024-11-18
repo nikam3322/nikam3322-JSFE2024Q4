@@ -203,7 +203,7 @@ body {
 }
 
 .main {
-    background: linear-gradient($--primary, $--static-white);
+    background: linear-gradient($--static-white, $--primary, $--static-white);
     overflow: hidden;
 }
 
@@ -245,7 +245,7 @@ body {
             @extend %header1
         }
 
-        a button {
+        a {
             display: flex;
             padding: $--Space-20 $--Space-32;
             justify-content: center;
@@ -264,6 +264,8 @@ body {
 /* about section */
 .about {
     background: url(../../assets/images/bg-snow.png), $--primary;
+    background-size: cover;
+    background-position: center;
     display: flex;
     justify-content: center;
     padding: $--Space-60 $--Space-8;
@@ -342,6 +344,8 @@ body {
 
 .slider {
     background: url(../../assets/images/bg-snow.png), $--primary;
+    background-size: cover;
+    background-position: center;
     display: flex;
     gap: $--Space-20;
     flex-direction: column;
@@ -458,6 +462,8 @@ body {
     gap: $--Space-20;
     align-self: stretch;
     background: url(../../assets/images/bg-snow.png), $--primary;
+    background-size: cover;
+    background-position: center;
 
     .best-gifts-text {
         display: flex;
@@ -607,11 +613,11 @@ body {
 
             .cta-button {
                 button {
-                    p {
+                    
                         text-align: center;
                         color: $--static-white;
                         @extend %action-small;
-                    }
+                
 
                     display: flex;
                     padding: $--Space-20 $--Space-32;
@@ -706,7 +712,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: $--Space-60;
-    align-self: stretch;
+    width: 100%;
 
     .contacts {
         display: flex;

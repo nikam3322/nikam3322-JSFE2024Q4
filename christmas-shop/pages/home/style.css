@@ -83,7 +83,7 @@
   text-transform: uppercase;
 }
 
-.cta .cta-wrapper .cta-container .cta-button button p, .hero div a button, .header-nav-list li a, .header-logo p {
+.cta .cta-wrapper .cta-container .cta-button button, .hero div a, .header-nav-list li a, .header-logo p {
   font-family: Montserrat;
   font-size: 0.75rem;
   font-style: normal;
@@ -166,7 +166,7 @@ body {
 }
 
 .main {
-  background: linear-gradient(#ff4646, #fff);
+  background: linear-gradient(#fff, #ff4646, #fff);
   overflow: hidden;
 }
 
@@ -203,7 +203,7 @@ body {
   color: #fff;
   text-align: center;
 }
-.hero div a button {
+.hero div a {
   display: flex;
   padding: 1.25rem 2rem;
   justify-content: center;
@@ -219,6 +219,8 @@ body {
 /* about section */
 .about {
   background: url(../../assets/images/bg-snow.png), #ff4646;
+  background-size: cover;
+  background-position: center;
   display: flex;
   justify-content: center;
   padding: 3.75rem 0.5rem;
@@ -286,6 +288,8 @@ body {
 /* slider section */
 .slider {
   background: url(../../assets/images/bg-snow.png), #ff4646;
+  background-size: cover;
+  background-position: center;
   display: flex;
   gap: 1.25rem;
   flex-direction: column;
@@ -383,6 +387,8 @@ body {
   gap: 1.25rem;
   align-self: stretch;
   background: url(../../assets/images/bg-snow.png), #ff4646;
+  background-size: cover;
+  background-position: center;
 }
 .best-gifts .best-gifts-text {
   display: flex;
@@ -495,6 +501,8 @@ body {
   margin-block-end: 0px;
 }
 .cta .cta-wrapper .cta-container .cta-button button {
+  text-align: center;
+  color: #fff;
   display: flex;
   padding: 1.25rem 2rem;
   justify-content: center;
@@ -503,10 +511,6 @@ body {
   border-radius: 20px;
   background-color: #181c29;
   border-width: 0px;
-}
-.cta .cta-wrapper .cta-container .cta-button button p {
-  text-align: center;
-  color: #fff;
 }
 .cta .cta-wrapper .cta-container .cta-caption-timer {
   display: flex;
@@ -570,7 +574,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 3.75rem;
-  align-self: stretch;
+  width: 100%;
 }
 .footer-container .contacts {
   display: flex;
