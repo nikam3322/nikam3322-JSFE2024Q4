@@ -61,7 +61,7 @@
   /* 1.48rem */
 }
 
-.footer-container .contacts .contacts-item p {
+.footer-container .contacts .contacts-item a {
   font-family: Montserrat;
   font-size: 1.5rem;
   font-style: normal;
@@ -98,9 +98,18 @@
   margin: 0px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   padding: 0;
   margin: 0;
+}
+
+.wrapper {
+  max-width: 1440px;
+  margin: auto;
 }
 
 /* header */
@@ -109,6 +118,7 @@ body {
   padding: 0.5rem 1.25rem;
   align-items: center;
   gap: 0.5rem;
+  text-decoration: none;
 }
 .header-logo p {
   color: var(--Dark, #181C29);
@@ -140,6 +150,12 @@ body {
 }
 .header-nav-list li a.active {
   color: #ff4646;
+}
+.header-nav-list li a:hover {
+  cursor: pointer;
+}
+.header-nav-list li a.active:hover {
+  cursor: initial;
 }
 
 .header-wrapper {
@@ -205,6 +221,9 @@ body {
 .gifts-section .gifts-container .tabs .tab-item.active {
   background: rgba(255, 255, 255, 0.2);
 }
+.gifts-section .gifts-container .tabs .tab-item.active:hover {
+  cursor: initial;
+}
 .gifts-section .gifts-container .tabs .tab-item p {
   color: #fff;
 }
@@ -237,6 +256,9 @@ body {
   background: #ecf3f8;
   width: 19.375rem;
   height: 21.375rem;
+}
+.gifts-section .gifts-container .cards .card:hover {
+  cursor: pointer;
 }
 .gifts-section .gifts-container .cards .card img {
   width: 19.375rem;
@@ -303,10 +325,11 @@ body {
   width: 5rem;
   height: 5rem;
 }
-.footer-container .contacts .contacts-item p {
+.footer-container .contacts .contacts-item a {
   text-align: center;
   align-self: stretch;
   color: #181c29;
+  text-decoration: none;
 }
 .footer-container .contacts .contacts-item h3 {
   text-align: center;

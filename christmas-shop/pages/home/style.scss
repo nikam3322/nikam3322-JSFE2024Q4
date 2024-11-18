@@ -148,9 +148,18 @@ $--Space-60 : 3.75rem;
     margin: 0px;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     padding: 0;
     margin: 0;
+}
+
+.wrapper {
+    max-width: 1440px;
+    margin: auto;
 }
 
 
@@ -161,6 +170,11 @@ body {
     padding: $--Space-8 $--Space-20;
     align-items: center;
     gap: $--Space-8;
+    text-decoration: none;
+
+    &:hover {
+        cursor: initial;
+    }
 
     p {
         color: var(--Dark, #181C29);
@@ -188,6 +202,7 @@ body {
             color: var(--Dark, #181C29);
             text-decoration: none;
             @extend %action-small;
+
         }
     }
 }
@@ -222,7 +237,7 @@ body {
     gap: $--Space-0;
     align-self: stretch;
 
-    div {
+    .hero-container {
         display: flex;
         max-width: 27.625rem;
         padding: $--Space-60 $--Space-0;
@@ -256,6 +271,7 @@ body {
             background: $--dark;
             color: $--static-white;
             text-align: center;
+            text-decoration: none;
             @extend %action-small
         }
     }
@@ -529,6 +545,10 @@ body {
             width: 19.375rem;
             height: 21.375rem;
 
+            &:hover {
+                cursor: pointer;
+            }
+
             img {
                 width: 19.375rem;
                 height: 14.375rem;
@@ -611,11 +631,12 @@ body {
             }
 
             .cta-button {
-                button {
+                a {
 
                     text-align: center;
                     color: $--static-white;
                     @extend %action-small;
+                    text-decoration: none;
 
 
                     display: flex;
@@ -626,6 +647,7 @@ body {
                     border-radius: 20px;
                     background-color: $--dark;
                     border-width: 0px;
+
                 }
             }
 
@@ -738,10 +760,11 @@ body {
                 height: 5rem;
             }
 
-            p {
+            a {
                 text-align: center;
                 align-self: stretch;
                 color: $--dark;
+                text-decoration: none;
                 @extend %action-large;
             }
 
