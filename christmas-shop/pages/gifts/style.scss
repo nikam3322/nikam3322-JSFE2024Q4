@@ -162,6 +162,7 @@ body {
     align-items: center;
     gap: $--Space-8;
 
+    
     p {
         color: var(--Dark, #181C29);
         @extend %action-small
