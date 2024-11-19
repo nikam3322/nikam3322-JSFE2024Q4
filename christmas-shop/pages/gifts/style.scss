@@ -503,6 +503,11 @@ body {
             text-align: center;
             text-decoration: none;
             @extend %caption;
+
+            &:hover {
+                color: $--primary;
+                transition: 1s;
+            }
         }
 
         .socials {
@@ -519,8 +524,19 @@ body {
                 align-items: center;
                 gap: $--Space-0;
 
+
                 &:hover {
                     color: $--primary;
+                    transition: 1s;
+
+                    svg {
+                        stroke: $--primary;
+                        transition: 1s;
+                    }
+                }
+
+                svg {
+                    stroke: #181C29;
                 }
             }
         }

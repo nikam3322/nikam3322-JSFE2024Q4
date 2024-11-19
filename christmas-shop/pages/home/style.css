@@ -395,9 +395,12 @@ body {
   background: #fff;
   transition: 1s;
 }
-.slider-buttons .button-right button:hover button svg {
+.slider-buttons .button-right button:hover svg {
   stroke: #ff4646;
-  fill: #ff4646;
+  transition: 1s;
+}
+.slider-buttons .button-right button svg {
+  stroke: white;
 }
 .slider-buttons .button-left button {
   border: 1px solid rgba(255, 255, 255, 0.4);
@@ -688,6 +691,10 @@ body {
   text-align: center;
   text-decoration: none;
 }
+.footer-container .rights .caption:hover {
+  color: #ff4646;
+  transition: 1s;
+}
 .footer-container .rights .socials {
   display: flex;
   padding: 0rem;
@@ -701,4 +708,15 @@ body {
   justify-content: center;
   align-items: center;
   gap: 0rem;
+}
+.footer-container .rights .socials a:hover {
+  color: #ff4646;
+  transition: 1s;
+}
+.footer-container .rights .socials a:hover svg {
+  stroke: #ff4646;
+  transition: 1s;
+}
+.footer-container .rights .socials a svg {
+  stroke: #181C29;
 }/*# sourceMappingURL=style.css.map */

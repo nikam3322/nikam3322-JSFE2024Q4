@@ -389,6 +389,10 @@ body {
   text-align: center;
   text-decoration: none;
 }
+.footer-container .rights .caption:hover {
+  color: #ff4646;
+  transition: 1s;
+}
 .footer-container .rights .socials {
   display: flex;
   padding: 0rem;
@@ -405,4 +409,12 @@ body {
 }
 .footer-container .rights .socials a:hover {
   color: #ff4646;
+  transition: 1s;
+}
+.footer-container .rights .socials a:hover svg {
+  stroke: #ff4646;
+  transition: 1s;
+}
+.footer-container .rights .socials a svg {
+  stroke: #181C29;
 }/*# sourceMappingURL=style.css.map */
