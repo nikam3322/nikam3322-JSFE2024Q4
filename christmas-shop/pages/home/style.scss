@@ -191,7 +191,6 @@ body {
 
     li {
         display: flex;
-        padding: $--Space-12 $--Space-20;
         align-items: center;
         justify-content: center;
         flex-direction: row;
@@ -213,6 +212,7 @@ body {
             color: var(--Dark, #181C29);
             text-decoration: none;
             @extend %action-small;
+            padding: $--Space-12 $--Space-20;
 
         }
     }
@@ -798,10 +798,10 @@ body {
         gap: 12px;
         align-self: stretch;
         border-radius: 60px;
+        width: 100%;
 
         .contacts-item {
             display: flex;
-            padding: $--Space-20;
             flex-direction: column;
             justify-content: center;
             align-items: center;
@@ -809,36 +809,38 @@ body {
             flex: 1 0 0;
             border-radius: 20px;
             background-color: $--content-background;
+            padding: $--Space-20;
+            text-decoration: none;
 
-            &:hover {
-                cursor: pointer;
+                &:hover {
+                    cursor: pointer;
 
-                a,
-                h3 {
-                    color: $--primary;
-                    transition: 1s;
+                    a,
+                    h3 {
+                        color: $--primary;
+                        transition: 1s;
+                    }
                 }
-            }
 
-            img {
-                width: 5rem;
-                height: 5rem;
-            }
+                img {
+                    width: 5rem;
+                    height: 5rem;
+                }
 
-            a {
-                text-align: center;
-                align-self: stretch;
-                color: $--dark;
-                text-decoration: none;
-                @extend %action-large;
-            }
+                p {
+                    text-align: center;
+                    align-self: stretch;
+                    color: $--dark;
+                    text-decoration: none;
+                    @extend %action-large;
+                }
 
-            h3 {
-                text-align: center;
-                align-self: stretch;
-                color: $--dark;
-                @extend %header3;
-            }
+                h3 {
+                    text-align: center;
+                    align-self: stretch;
+                    color: $--dark;
+                    @extend %header3;
+                }
         }
     }
 

@@ -173,8 +173,6 @@ body {
     border-radius: 0.25rem;
 
     &:hover {
-        background-color: $--primary-10;
-        transition: 1s;
         cursor: pointer;
 
     }
@@ -194,7 +192,6 @@ body {
 
     li {
         display: flex;
-        padding: $--Space-12 $--Space-20;
         align-items: center;
         justify-content: center;
         flex-direction: row;
@@ -228,6 +225,7 @@ body {
             color: var(--Dark, #181C29);
             text-decoration: none;
             @extend %action-small;
+            padding: $--Space-12 $--Space-20;
 
             &.active {
                 color: $--primary;
