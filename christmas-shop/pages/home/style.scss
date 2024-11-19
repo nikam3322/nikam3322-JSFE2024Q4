@@ -467,9 +467,17 @@ body {
                 background: $--static-white;
                 transition: 1s;
 
+                // button {
                 svg {
-                    fill: $--primary;
+                    stroke: $--primary;
+                    transition: 1s;
                 }
+
+                // }
+            }
+
+            svg {
+                stroke: white;
             }
         }
     }
@@ -581,6 +589,13 @@ body {
 
             &:hover {
                 cursor: pointer;
+
+                .card-text {
+                    h3 {
+                        color: $--primary;
+                        transition: 1s;
+                    }
+                }
             }
 
             img {
@@ -795,6 +810,16 @@ body {
             border-radius: 20px;
             background-color: $--content-background;
 
+            &:hover {
+                cursor: pointer;
+
+                a,
+                h3 {
+                    color: $--primary;
+                    transition: 1s;
+                }
+            }
+
             img {
                 width: 5rem;
                 height: 5rem;
@@ -836,6 +861,11 @@ body {
             text-align: center;
             text-decoration: none;
             @extend %caption;
+
+            &:hover {
+                color: $--primary;
+                transition: 1s;
+            }
         }
 
         .socials {
@@ -851,6 +881,21 @@ body {
                 justify-content: center;
                 align-items: center;
                 gap: $--Space-0;
+
+
+                &:hover {
+                    color: $--primary;
+                    transition: 1s;
+
+                    svg {
+                        stroke: $--primary;
+                        transition: 1s;
+                    }
+                }
+
+                svg {
+                    stroke: #181C29;
+                }
             }
         }
     }
