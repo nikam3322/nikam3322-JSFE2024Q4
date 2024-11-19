@@ -161,6 +161,9 @@ body {
 .header-nav-list li.active a {
   color: #ff4646;
 }
+.header-nav-list li.active:hover {
+  cursor: initial;
+}
 .header-nav-list li a {
   color: var(--Dark, #181C29);
   text-decoration: none;
@@ -282,6 +285,10 @@ body {
 .gifts-section .gifts-container .cards .card:hover {
   cursor: pointer;
 }
+.gifts-section .gifts-container .cards .card:hover .card-text h3 {
+  color: #ff4646;
+  transition: 1s;
+}
 .gifts-section .gifts-container .cards .card img {
   width: 19.375rem;
   height: 14.375rem;
@@ -343,6 +350,13 @@ body {
   border-radius: 20px;
   background-color: #ecf3f8;
 }
+.footer-container .contacts .contacts-item:hover {
+  cursor: pointer;
+}
+.footer-container .contacts .contacts-item:hover a, .footer-container .contacts .contacts-item:hover h3 {
+  color: #ff4646;
+  transition: 1s;
+}
 .footer-container .contacts .contacts-item img {
   width: 5rem;
   height: 5rem;
@@ -388,4 +402,7 @@ body {
   justify-content: center;
   align-items: center;
   gap: 0rem;
+}
+.footer-container .rights .socials a:hover {
+  color: #ff4646;
 }/*# sourceMappingURL=style.css.map */

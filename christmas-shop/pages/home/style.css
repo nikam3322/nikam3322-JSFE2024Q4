@@ -395,7 +395,8 @@ body {
   background: #fff;
   transition: 1s;
 }
-.slider-buttons .button-right button:hover svg {
+.slider-buttons .button-right button:hover button svg {
+  stroke: #ff4646;
   fill: #ff4646;
 }
 .slider-buttons .button-left button {
@@ -479,6 +480,10 @@ body {
 }
 .best-gifts .best-gifts-cards .card:hover {
   cursor: pointer;
+}
+.best-gifts .best-gifts-cards .card:hover .card-text h3 {
+  color: #ff4646;
+  transition: 1s;
 }
 .best-gifts .best-gifts-cards .card img {
   width: 19.375rem;
@@ -642,6 +647,14 @@ body {
   flex: 1 0 0;
   border-radius: 20px;
   background-color: #ecf3f8;
+}
+.footer-container .contacts .contacts-item:hover {
+  cursor: pointer;
+}
+.footer-container .contacts .contacts-item:hover a,
+.footer-container .contacts .contacts-item:hover h3 {
+  color: #ff4646;
+  transition: 1s;
 }
 .footer-container .contacts .contacts-item img {
   width: 5rem;

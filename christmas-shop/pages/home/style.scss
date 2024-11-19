@@ -467,8 +467,11 @@ body {
                 background: $--static-white;
                 transition: 1s;
 
-                svg {
-                    fill: $--primary;
+                button {
+                    svg {
+                        stroke: $--primary;
+                        fill: $--primary;
+                    }
                 }
             }
         }
@@ -581,6 +584,13 @@ body {
 
             &:hover {
                 cursor: pointer;
+
+                .card-text {
+                    h3 {
+                        color: $--primary;
+                        transition: 1s;
+                    }
+                }
             }
 
             img {
@@ -794,6 +804,16 @@ body {
             flex: 1 0 0;
             border-radius: 20px;
             background-color: $--content-background;
+
+            &:hover {
+                cursor: pointer;
+
+                a,
+                h3 {
+                    color: $--primary;
+                    transition: 1s;
+                }
+            }
 
             img {
                 width: 5rem;
