@@ -656,7 +656,7 @@ body {
 .footer-container .contacts .contacts-item:hover {
   cursor: pointer;
 }
-.footer-container .contacts .contacts-item:hover a,
+.footer-container .contacts .contacts-item:hover p,
 .footer-container .contacts .contacts-item:hover h3 {
   color: #ff4646;
   transition: 1s;

@@ -812,35 +812,35 @@ body {
             padding: $--Space-20;
             text-decoration: none;
 
-                &:hover {
-                    cursor: pointer;
+            &:hover {
+                cursor: pointer;
 
-                    a,
-                    h3 {
-                        color: $--primary;
-                        transition: 1s;
-                    }
-                }
-
-                img {
-                    width: 5rem;
-                    height: 5rem;
-                }
-
-                p {
-                    text-align: center;
-                    align-self: stretch;
-                    color: $--dark;
-                    text-decoration: none;
-                    @extend %action-large;
-                }
-
+                p,
                 h3 {
-                    text-align: center;
-                    align-self: stretch;
-                    color: $--dark;
-                    @extend %header3;
+                    color: $--primary;
+                    transition: 1s;
                 }
+            }
+
+            img {
+                width: 5rem;
+                height: 5rem;
+            }
+
+            p {
+                text-align: center;
+                align-self: stretch;
+                color: $--dark;
+                text-decoration: none;
+                @extend %action-large;
+            }
+
+            h3 {
+                text-align: center;
+                align-self: stretch;
+                color: $--dark;
+                @extend %header3;
+            }
         }
     }
 

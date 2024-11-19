@@ -368,6 +368,7 @@ body {
 
                 &:hover {
                     cursor: pointer;
+
                     .card-text {
                         h3 {
                             color: $--primary;
@@ -451,10 +452,13 @@ body {
             flex: 1 0 0;
             border-radius: 20px;
             background-color: $--content-background;
+            text-decoration: none;
 
             &:hover {
                 cursor: pointer;
-                a, h3 {
+
+                p,
+                h3 {
                     color: $--primary;
                     transition: 1s;
                 }
@@ -465,7 +469,7 @@ body {
                 height: 5rem;
             }
 
-            a {
+            p {
                 text-align: center;
                 align-self: stretch;
                 color: $--dark;

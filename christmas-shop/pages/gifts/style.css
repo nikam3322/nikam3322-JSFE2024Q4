@@ -61,7 +61,7 @@
   /* 1.48rem */
 }
 
-.footer-container .contacts .contacts-item a {
+.footer-container .contacts .contacts-item p {
   font-family: Montserrat;
   font-size: 1.5rem;
   font-style: normal;
@@ -347,11 +347,13 @@ body {
   flex: 1 0 0;
   border-radius: 20px;
   background-color: #ecf3f8;
+  text-decoration: none;
 }
 .footer-container .contacts .contacts-item:hover {
   cursor: pointer;
 }
-.footer-container .contacts .contacts-item:hover a, .footer-container .contacts .contacts-item:hover h3 {
+.footer-container .contacts .contacts-item:hover p,
+.footer-container .contacts .contacts-item:hover h3 {
   color: #ff4646;
   transition: 1s;
 }
@@ -359,7 +361,7 @@ body {
   width: 5rem;
   height: 5rem;
 }
-.footer-container .contacts .contacts-item a {
+.footer-container .contacts .contacts-item p {
   text-align: center;
   align-self: stretch;
   color: #181c29;
