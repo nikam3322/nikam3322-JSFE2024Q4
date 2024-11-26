@@ -246,6 +246,7 @@ body {
         cursor: pointer;
         transition: all .8s;
         display: none;
+
         @media (max-width: 1280px) {
             display: block;
         }
@@ -360,6 +361,10 @@ body {
     flex: 1 0 0;
     justify-content: space-between;
 
+    @media (max-width: 767px) {
+        flex-direction: column;
+    }
+
     .about-container-text-cont {
         display: flex;
         padding: $--Space-0 $--Space-60;
@@ -369,6 +374,10 @@ body {
         gap: $--Space-0;
         flex: 1 0 0;
         align-self: stretch;
+
+        @media (max-width: 767px) {
+            padding: $--Space-0 $--Space-20;
+        }
     }
 
     .about-container-img {
@@ -380,13 +389,14 @@ body {
         justify-content: center;
         align-items: center;
         gap: $--Space-0;
-        flex: 1 0 0;
+        // flex: 1 0 0;
+        background: url(../../assets/images/santa.png);
+        width: 50%;
+        background-size: cover;
+        background-position: center;
 
-        .about-image {
-            background: url(../../assets/images/santa.png);
-            width: 638px;
-            height: 528px;
-            flex-shrink: 0;
+        @media (max-width: 767px) {
+            width: 100%;
         }
     }
 }
