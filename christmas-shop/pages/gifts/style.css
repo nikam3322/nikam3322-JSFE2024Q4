@@ -267,6 +267,11 @@ body {
   align-items: center;
   gap: 0.5rem;
 }
+@media (max-width: 767px) {
+  .gifts-section .gifts-container .tabs {
+    gap: 0rem;
+  }
+}
 .gifts-section .gifts-container .tabs .tab-item {
   display: flex;
   padding: 0.75rem 1.25rem;
@@ -274,6 +279,11 @@ body {
   align-items: center;
   gap: 0rem;
   border-radius: 12px;
+}
+@media (max-width: 767px) {
+  .gifts-section .gifts-container .tabs .tab-item {
+    padding: 0.75rem 0.5rem;
+  }
 }
 .gifts-section .gifts-container .tabs .tab-item:hover {
   background: rgba(255, 255, 255, 0.2);
