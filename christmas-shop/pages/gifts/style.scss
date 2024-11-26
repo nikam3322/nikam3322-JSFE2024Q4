@@ -172,9 +172,10 @@ body {
     text-decoration: none;
     border-radius: 0.25rem;
 
-    &:hover {
-        cursor: pointer;
-
+    @media (hover: hover) {
+        &:hover {
+            cursor: pointer;
+        }
     }
 
     p {
@@ -199,13 +200,15 @@ body {
         text-decoration: none;
         border-radius: 0.75rem;
 
-        &:hover {
-            cursor: pointer;
-            background: $--primary-10;
-            transition: 1s;
-
-            a {
-                color: $--primary;
+        @media (hover: hover) {
+            &:hover {
+                cursor: pointer;
+                background: $--primary-10;
+                transition: 1s;
+    
+                a {
+                    color: $--primary;
+                }
             }
         }
 
@@ -217,8 +220,10 @@ body {
             }
         }
 
-        &.active:hover {
-            cursor: initial;
+        @media (hover: hover) {
+            &.active:hover {
+                cursor: initial;
+            }
         }
 
         a {
@@ -231,12 +236,14 @@ body {
                 color: $--primary;
             }
 
-            &:hover {
-                cursor: pointer;
-            }
+            @media (hover: hover) {
+                &:hover {
+                    cursor: pointer;
+                }
 
-            &.active:hover {
-                cursor: initial;
+                &.active:hover {
+                    cursor: initial;
+                }
             }
         }
     }
@@ -273,6 +280,22 @@ body {
 
         @media (max-width: 1280px) {
             display: block;
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                span:first-child {
+                    rotate: 45deg;
+                    transition: all .8s;
+                    transform-origin: 4px 1px;
+                }
+    
+                span:last-child {
+                    rotate: -45deg;
+                    transition: all .8s;
+                    transform-origin: 4px 1px;
+                }
+            }
         }
 
 
@@ -357,18 +380,22 @@ body {
                     padding: $--Space-12 $--Space-8;
                 }
 
-                &:hover {
-                    background: $--static-white-20;
-                    transition: 1s;
-                    cursor: pointer;
+                @media (hover: hover) {
+                    &:hover {
+                        background: $--static-white-20;
+                        transition: 1s;
+                        cursor: pointer;
+                    }
                 }
 
                 &.active {
                     background: $--static-white-20;
                 }
 
-                &.active:hover {
-                    cursor: initial;
+                @media (hover: hover) {
+                    &.active:hover {
+                        cursor: initial;
+                    }
                 }
 
                 p {
@@ -417,13 +444,15 @@ body {
                 width: 19.375rem;
                 height: 21.375rem;
 
-                &:hover {
-                    cursor: pointer;
-
-                    .card-text {
-                        h3 {
-                            color: $--primary;
-                            transition: 1s;
+                @media (hover: hover) {
+                    &:hover {
+                        cursor: pointer;
+    
+                        .card-text {
+                            h3 {
+                                color: $--primary;
+                                transition: 1s;
+                            }
                         }
                     }
                 }
@@ -512,13 +541,15 @@ body {
                 background-color: $--content-background;
                 text-decoration: none;
 
-                &:hover {
-                    cursor: pointer;
-
-                    p,
-                    h3 {
-                        color: $--primary;
-                        transition: 1s;
+                @media (hover: hover) {
+                    &:hover {
+                        cursor: pointer;
+    
+                        p,
+                        h3 {
+                            color: $--primary;
+                            transition: 1s;
+                        }
                     }
                 }
 
@@ -566,9 +597,11 @@ body {
             text-decoration: none;
             @extend %caption;
 
-            &:hover {
-                color: $--primary;
-                transition: 1s;
+            @media (hover: hover) {
+                &:hover {
+                    color: $--primary;
+                    transition: 1s;
+                }
             }
         }
 
@@ -587,13 +620,15 @@ body {
                 gap: $--Space-0;
 
 
-                &:hover {
-                    color: $--primary;
-                    transition: 1s;
-
-                    svg {
-                        stroke: $--primary;
+                @media (hover: hover) {
+                    &:hover {
+                        color: $--primary;
                         transition: 1s;
+
+                        svg {
+                            stroke: $--primary;
+                            transition: 1s;
+                        }
                     }
                 }
 

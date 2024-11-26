@@ -172,8 +172,10 @@ body {
     gap: $--Space-8;
     text-decoration: none;
 
-    &:hover {
-        cursor: initial;
+    @media (hover: hover) {
+        &:hover {
+            cursor: initial;
+        }
     }
 
     p {
@@ -198,13 +200,15 @@ body {
         text-decoration: none;
         border-radius: 0.75rem;
 
-        &:hover {
-            cursor: pointer;
-            background: $--primary-10;
-            transition: 1s;
-
-            a {
-                color: $--primary;
+        @media (hover: hover) {
+            &:hover {
+                cursor: pointer;
+                background: $--primary-10;
+                transition: 1s;
+    
+                a {
+                    color: $--primary;
+                }
             }
         }
 
@@ -250,17 +254,19 @@ body {
             display: block;
         }
 
-        &:hover {
-            span:first-child {
-                rotate: 45deg;
-                transition: all .8s;
-                transform-origin: 4px 1px;
-            }
-
-            span:last-child {
-                rotate: -45deg;
-                transition: all .8s;
-                transform-origin: 4px 1px;
+        @media (hover: hover) {
+            &:hover {
+                span:first-child {
+                    rotate: 45deg;
+                    transition: all .8s;
+                    transform-origin: 4px 1px;
+                }
+    
+                span:last-child {
+                    rotate: -45deg;
+                    transition: all .8s;
+                    transform-origin: 4px 1px;
+                }
             }
         }
 
@@ -344,10 +350,12 @@ body {
             text-decoration: none;
             @extend %action-small;
 
-            &:hover {
-                background: $--static-white;
-                color: $--dark;
-                transition: 1s;
+            @media (hover: hover) {
+                &:hover {
+                    background: $--static-white;
+                    color: $--dark;
+                    transition: 1s;
+                }
             }
         }
     }
@@ -538,18 +546,20 @@ body {
         button {
             border: 1px solid $--static-white;
 
-            &:hover {
-                cursor: pointer;
-                background: $--static-white;
-                transition: 1s;
-
-                // button {
-                svg {
-                    stroke: $--primary;
+            @media (hover: hover) {
+                &:hover {
+                    cursor: pointer;
+                    background: $--static-white;
                     transition: 1s;
+    
+                    // button {
+                    svg {
+                        stroke: $--primary;
+                        transition: 1s;
+                    }
+    
+                    // }
                 }
-
-                // }
             }
 
             svg {
@@ -562,8 +572,10 @@ body {
         button {
             border: 1px solid $--static-white-40;
 
-            &:hover {
-                cursor: initial;
+            @media (hover: hover) {
+                &:hover {
+                    cursor: initial;
+                }
             }
         }
 
@@ -667,13 +679,15 @@ body {
             width: 19.375rem;
             height: 21.375rem;
 
-            &:hover {
-                cursor: pointer;
-
-                .card-text {
-                    h3 {
-                        color: $--primary;
-                        transition: 1s;
+            @media (hover: hover) {
+                &:hover {
+                    cursor: pointer;
+    
+                    .card-text {
+                        h3 {
+                            color: $--primary;
+                            transition: 1s;
+                        }
                     }
                 }
             }
@@ -777,10 +791,12 @@ body {
                     background-color: $--dark;
                     border-width: 0px;
 
-                    &:hover {
-                        background: $--static-white;
-                        color: $--dark;
-                        transition: 1s;
+                    @media (hover: hover) {
+                        &:hover {
+                            background: $--static-white;
+                            color: $--dark;
+                            transition: 1s;
+                        }
                     }
 
                 }
@@ -899,13 +915,16 @@ body {
                 padding: $--Space-20;
                 text-decoration: none;
 
-                &:hover {
-                    cursor: pointer;
+                @media (hover: hover) {
 
-                    p,
-                    h3 {
-                        color: $--primary;
-                        transition: 1s;
+                    &:hover {
+                        cursor: pointer;
+
+                        p,
+                        h3 {
+                            color: $--primary;
+                            transition: 1s;
+                        }
                     }
                 }
 
@@ -952,9 +971,11 @@ body {
             text-decoration: none;
             @extend %caption;
 
-            &:hover {
-                color: $--primary;
-                transition: 1s;
+            @media (hover: hover) {
+                &:hover {
+                    color: $--primary;
+                    transition: 1s;
+                }
             }
         }
 
@@ -973,13 +994,15 @@ body {
                 gap: $--Space-0;
 
 
-                &:hover {
-                    color: $--primary;
-                    transition: 1s;
-
-                    svg {
-                        stroke: $--primary;
+                @media (hover: hover) {
+                    &:hover {
+                        color: $--primary;
                         transition: 1s;
+    
+                        svg {
+                            stroke: $--primary;
+                            transition: 1s;
+                        }
                     }
                 }
 

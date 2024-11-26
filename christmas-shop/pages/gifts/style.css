@@ -121,8 +121,10 @@ body {
   text-decoration: none;
   border-radius: 0.25rem;
 }
-.header-logo:hover {
-  cursor: pointer;
+@media (hover: hover) {
+  .header-logo:hover {
+    cursor: pointer;
+  }
 }
 .header-logo p {
   color: var(--Dark, #181C29);
@@ -144,13 +146,15 @@ body {
   text-decoration: none;
   border-radius: 0.75rem;
 }
-.header-nav-list li:hover {
-  cursor: pointer;
-  background: rgba(255, 70, 70, 0.1);
-  transition: 1s;
-}
-.header-nav-list li:hover a {
-  color: #ff4646;
+@media (hover: hover) {
+  .header-nav-list li:hover {
+    cursor: pointer;
+    background: rgba(255, 70, 70, 0.1);
+    transition: 1s;
+  }
+  .header-nav-list li:hover a {
+    color: #ff4646;
+  }
 }
 .header-nav-list li.active {
   background: rgba(255, 70, 70, 0.1);
@@ -158,8 +162,10 @@ body {
 .header-nav-list li.active a {
   color: #ff4646;
 }
-.header-nav-list li.active:hover {
-  cursor: initial;
+@media (hover: hover) {
+  .header-nav-list li.active:hover {
+    cursor: initial;
+  }
 }
 .header-nav-list li a {
   color: var(--Dark, #181C29);
@@ -169,11 +175,13 @@ body {
 .header-nav-list li a.active {
   color: #ff4646;
 }
-.header-nav-list li a:hover {
-  cursor: pointer;
-}
-.header-nav-list li a.active:hover {
-  cursor: initial;
+@media (hover: hover) {
+  .header-nav-list li a:hover {
+    cursor: pointer;
+  }
+  .header-nav-list li a.active:hover {
+    cursor: initial;
+  }
 }
 
 .header-wrapper {
@@ -208,6 +216,18 @@ body {
 @media (max-width: 1280px) {
   .header-wrapper .menu-icon {
     display: block;
+  }
+}
+@media (hover: hover) {
+  .header-wrapper .menu-icon:hover span:first-child {
+    rotate: 45deg;
+    transition: all 0.8s;
+    transform-origin: 4px 1px;
+  }
+  .header-wrapper .menu-icon:hover span:last-child {
+    rotate: -45deg;
+    transition: all 0.8s;
+    transform-origin: 4px 1px;
   }
 }
 .header-wrapper .menu-icon span {
@@ -285,16 +305,20 @@ body {
     padding: 0.75rem 0.5rem;
   }
 }
-.gifts-section .gifts-container .tabs .tab-item:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transition: 1s;
-  cursor: pointer;
+@media (hover: hover) {
+  .gifts-section .gifts-container .tabs .tab-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transition: 1s;
+    cursor: pointer;
+  }
 }
 .gifts-section .gifts-container .tabs .tab-item.active {
   background: rgba(255, 255, 255, 0.2);
 }
-.gifts-section .gifts-container .tabs .tab-item.active:hover {
-  cursor: initial;
+@media (hover: hover) {
+  .gifts-section .gifts-container .tabs .tab-item.active:hover {
+    cursor: initial;
+  }
 }
 .gifts-section .gifts-container .tabs .tab-item p {
   color: #fff;
@@ -329,12 +353,14 @@ body {
   width: 19.375rem;
   height: 21.375rem;
 }
-.gifts-section .gifts-container .cards .card:hover {
-  cursor: pointer;
-}
-.gifts-section .gifts-container .cards .card:hover .card-text h3 {
-  color: #ff4646;
-  transition: 1s;
+@media (hover: hover) {
+  .gifts-section .gifts-container .cards .card:hover {
+    cursor: pointer;
+  }
+  .gifts-section .gifts-container .cards .card:hover .card-text h3 {
+    color: #ff4646;
+    transition: 1s;
+  }
 }
 .gifts-section .gifts-container .cards .card img {
   width: 19.375rem;
@@ -406,13 +432,15 @@ body {
   background-color: #ecf3f8;
   text-decoration: none;
 }
-.footer-container .contacts div .contacts-item:hover {
-  cursor: pointer;
-}
-.footer-container .contacts div .contacts-item:hover p,
-.footer-container .contacts div .contacts-item:hover h3 {
-  color: #ff4646;
-  transition: 1s;
+@media (hover: hover) {
+  .footer-container .contacts div .contacts-item:hover {
+    cursor: pointer;
+  }
+  .footer-container .contacts div .contacts-item:hover p,
+  .footer-container .contacts div .contacts-item:hover h3 {
+    color: #ff4646;
+    transition: 1s;
+  }
 }
 .footer-container .contacts div .contacts-item img {
   width: 5rem;
@@ -446,9 +474,11 @@ body {
   text-align: center;
   text-decoration: none;
 }
-.footer-container .rights .caption:hover {
-  color: #ff4646;
-  transition: 1s;
+@media (hover: hover) {
+  .footer-container .rights .caption:hover {
+    color: #ff4646;
+    transition: 1s;
+  }
 }
 .footer-container .rights .socials {
   display: flex;
@@ -464,13 +494,15 @@ body {
   align-items: center;
   gap: 0rem;
 }
-.footer-container .rights .socials a:hover {
-  color: #ff4646;
-  transition: 1s;
-}
-.footer-container .rights .socials a:hover svg {
-  stroke: #ff4646;
-  transition: 1s;
+@media (hover: hover) {
+  .footer-container .rights .socials a:hover {
+    color: #ff4646;
+    transition: 1s;
+  }
+  .footer-container .rights .socials a:hover svg {
+    stroke: #ff4646;
+    transition: 1s;
+  }
 }
 .footer-container .rights .socials a svg {
   stroke: #181C29;
