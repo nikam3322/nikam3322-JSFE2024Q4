@@ -172,8 +172,10 @@ body {
     gap: $--Space-8;
     text-decoration: none;
 
-    &:hover {
-        cursor: initial;
+    @media (hover: hover) {
+        &:hover {
+            cursor: initial;
+        }
     }
 
     p {
@@ -198,13 +200,15 @@ body {
         text-decoration: none;
         border-radius: 0.75rem;
 
-        &:hover {
-            cursor: pointer;
-            background: $--primary-10;
-            transition: 1s;
-
-            a {
-                color: $--primary;
+        @media (hover: hover) {
+            &:hover {
+                cursor: pointer;
+                background: $--primary-10;
+                transition: 1s;
+    
+                a {
+                    color: $--primary;
+                }
             }
         }
 
@@ -226,6 +230,63 @@ body {
     align-items: center;
     align-self: stretch;
     background-color: $--static-white;
+
+    @media (max-width: 1280px) {
+        padding: $--Space-12 $--Space-8;
+    }
+
+    .header-nav {
+        @media (max-width: 1280px) {
+            display: none;
+        }
+    }
+
+    .menu-icon {
+        display: block;
+        width: 40px;
+        height: 40px;
+        position: relative;
+        z-index: 5;
+        cursor: pointer;
+        display: none;
+
+        @media (max-width: 1280px) {
+            display: block;
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                span:first-child {
+                    rotate: 45deg;
+                    transition: all .8s;
+                    transform-origin: 4px 1px;
+                }
+    
+                span:last-child {
+                    rotate: -45deg;
+                    transition: all .8s;
+                    transform-origin: 4px 1px;
+                }
+            }
+        }
+
+        span {
+            position: absolute;
+            left: 12px;
+            width: 20px;
+            height: 2px;
+            background: $--dark;
+            border-radius: 2px;
+        }
+
+        span:first-child {
+            top: 15px;
+        }
+
+        span:last-child {
+            bottom: 15px;
+        }
+    }
 }
 
 .main {
@@ -247,6 +308,10 @@ body {
     justify-content: center;
     gap: $--Space-0;
     align-self: stretch;
+
+    @media (max-width: 767px) {
+        padding: $--Space-60 $--Space-8;
+    }
 
     .hero-container {
         display: flex;
@@ -285,10 +350,12 @@ body {
             text-decoration: none;
             @extend %action-small;
 
-            &:hover {
-                background: $--static-white;
-                color: $--dark;
-                transition: 1s;
+            @media (hover: hover) {
+                &:hover {
+                    background: $--static-white;
+                    color: $--dark;
+                    transition: 1s;
+                }
             }
         }
     }
@@ -315,6 +382,10 @@ body {
     flex: 1 0 0;
     justify-content: space-between;
 
+    @media (max-width: 767px) {
+        flex-direction: column;
+    }
+
     .about-container-text-cont {
         display: flex;
         padding: $--Space-0 $--Space-60;
@@ -324,6 +395,10 @@ body {
         gap: $--Space-0;
         flex: 1 0 0;
         align-self: stretch;
+
+        @media (max-width: 767px) {
+            padding: $--Space-0 $--Space-20;
+        }
     }
 
     .about-container-img {
@@ -335,10 +410,14 @@ body {
         justify-content: center;
         align-items: center;
         gap: $--Space-0;
-        flex: 1 0 0;
+        // flex: 1 0 0;
+        background: url(../../assets/images/santa.png);
+        width: 50%;
+        background-size: cover;
+        background-position: center;
 
-        img {
-            border-radius: 20px;
+        @media (max-width: 767px) {
+            width: 100%;
         }
     }
 }
@@ -383,6 +462,11 @@ body {
     gap: $--Space-20;
     flex-direction: column;
     padding: $--Space-60 5.125rem;
+
+    @media (max-width: 1280px) {
+        padding: $--Space-60 $--Space-8;
+
+    }
 }
 
 .slider-container {
@@ -462,18 +546,20 @@ body {
         button {
             border: 1px solid $--static-white;
 
-            &:hover {
-                cursor: pointer;
-                background: $--static-white;
-                transition: 1s;
-
-                // button {
-                svg {
-                    stroke: $--primary;
+            @media (hover: hover) {
+                &:hover {
+                    cursor: pointer;
+                    background: $--static-white;
                     transition: 1s;
+    
+                    // button {
+                    svg {
+                        stroke: $--primary;
+                        transition: 1s;
+                    }
+    
+                    // }
                 }
-
-                // }
             }
 
             svg {
@@ -486,8 +572,10 @@ body {
         button {
             border: 1px solid $--static-white-40;
 
-            &:hover {
-                cursor: initial;
+            @media (hover: hover) {
+                &:hover {
+                    cursor: initial;
+                }
             }
         }
 
@@ -522,6 +610,10 @@ body {
     background: url(../../assets/images/bg-snow.png), $--primary;
     background-size: cover;
     background-position: center;
+
+    @media (max-width: 1280px) {
+        padding: $--Space-60 $--Space-8;
+    }
 
     .best-gifts-text {
         display: flex;
@@ -587,13 +679,15 @@ body {
             width: 19.375rem;
             height: 21.375rem;
 
-            &:hover {
-                cursor: pointer;
-
-                .card-text {
-                    h3 {
-                        color: $--primary;
-                        transition: 1s;
+            @media (hover: hover) {
+                &:hover {
+                    cursor: pointer;
+    
+                    .card-text {
+                        h3 {
+                            color: $--primary;
+                            transition: 1s;
+                        }
                     }
                 }
             }
@@ -697,10 +791,12 @@ body {
                     background-color: $--dark;
                     border-width: 0px;
 
-                    &:hover {
-                        background: $--static-white;
-                        color: $--dark;
-                        transition: 1s;
+                    @media (hover: hover) {
+                        &:hover {
+                            background: $--static-white;
+                            color: $--dark;
+                            transition: 1s;
+                        }
                     }
 
                 }
@@ -800,46 +896,57 @@ body {
         border-radius: 60px;
         width: 100%;
 
-        .contacts-item {
-            display: flex;
+        @media (max-width: 1280px) {
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: $--Space-12;
-            flex: 1 0 0;
-            border-radius: 20px;
-            background-color: $--content-background;
-            padding: $--Space-20;
-            text-decoration: none;
+        }
 
-            &:hover {
-                cursor: pointer;
+        div {
+            width: 100%;
 
-                p,
-                h3 {
-                    color: $--primary;
-                    transition: 1s;
-                }
-            }
-
-            img {
-                width: 5rem;
-                height: 5rem;
-            }
-
-            p {
-                text-align: center;
-                align-self: stretch;
-                color: $--dark;
+            .contacts-item {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: $--Space-12;
+                flex: 1 0 0;
+                border-radius: 20px;
+                background-color: $--content-background;
+                padding: $--Space-20;
                 text-decoration: none;
-                @extend %action-large;
-            }
 
-            h3 {
-                text-align: center;
-                align-self: stretch;
-                color: $--dark;
-                @extend %header3;
+                @media (hover: hover) {
+
+                    &:hover {
+                        cursor: pointer;
+
+                        p,
+                        h3 {
+                            color: $--primary;
+                            transition: 1s;
+                        }
+                    }
+                }
+
+                img {
+                    width: 5rem;
+                    height: 5rem;
+                }
+
+                p {
+                    text-align: center;
+                    align-self: stretch;
+                    color: $--dark;
+                    text-decoration: none;
+                    @extend %action-large;
+                }
+
+                h3 {
+                    text-align: center;
+                    align-self: stretch;
+                    color: $--dark;
+                    @extend %header3;
+                }
             }
         }
     }
@@ -864,9 +971,11 @@ body {
             text-decoration: none;
             @extend %caption;
 
-            &:hover {
-                color: $--primary;
-                transition: 1s;
+            @media (hover: hover) {
+                &:hover {
+                    color: $--primary;
+                    transition: 1s;
+                }
             }
         }
 
@@ -885,13 +994,15 @@ body {
                 gap: $--Space-0;
 
 
-                &:hover {
-                    color: $--primary;
-                    transition: 1s;
-
-                    svg {
-                        stroke: $--primary;
+                @media (hover: hover) {
+                    &:hover {
+                        color: $--primary;
                         transition: 1s;
+    
+                        svg {
+                            stroke: $--primary;
+                            transition: 1s;
+                        }
                     }
                 }
 
