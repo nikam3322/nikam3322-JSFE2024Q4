@@ -245,6 +245,11 @@ body {
   gap: 0rem;
   align-self: stretch;
 }
+@media (max-width: 767px) {
+  .hero {
+    padding: 3.75rem 0.5rem;
+  }
+}
 .hero .hero-container {
   display: flex;
   max-width: 27.625rem;
