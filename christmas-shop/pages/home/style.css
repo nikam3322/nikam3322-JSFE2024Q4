@@ -188,8 +188,16 @@ body {
 }
 
 @media (max-width: 768px) {
-  .header_nav_menu {
-    display: block;
+  .header-nav-menu {
+    position: absolute;
+    width: 100%;
+    top: 64px;
+    right: 0px;
+    background: #fff;
+    height: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 }
 

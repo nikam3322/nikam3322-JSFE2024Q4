@@ -227,9 +227,17 @@ body {
     }
 }
 
-.header_nav_menu {
+.header-nav-menu {
     @media (max-width: 768px) {
-        display: block;
+        position: absolute;
+        width: 100%;
+        top: 64px;
+        right: 0px;
+        background: $--static-white;
+        height: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 }
 
