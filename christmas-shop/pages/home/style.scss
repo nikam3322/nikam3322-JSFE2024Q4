@@ -160,10 +160,32 @@ body {
 .wrapper {
     max-width: 1440px;
     margin: auto;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
 }
 
 
 /* header */
+
+.header.open .header-nav-menu {
+    transform: translateX(-100%);
+    visibility: visible;
+}
+
+.header.open .menu-icon {
+    span:first-child {
+        rotate: 45deg;
+        transition: all .8s;
+        transform-origin: 4px 1px;
+    }
+
+    span:last-child {
+        rotate: -45deg;
+        transition: all .8s;
+        transform-origin: 4px 1px;
+    }
+}
 
 .header-logo {
     display: flex;
@@ -232,14 +254,20 @@ body {
         position: absolute;
         width: 100%;
         top: 64px;
-        right: 0px;
+        right: -100%;
         background: $--static-white;
         height: 100vw;
         display: flex;
         justify-content: center;
         align-items: center;
+        visibility: hidden;
+        transition: transform .5s, visibility .5s;
     }
 }
+
+
+
+
 
 .header-wrapper {
     display: flex;
@@ -268,21 +296,7 @@ body {
             display: block;
         }
 
-        @media (hover: hover) {
-            &:hover {
-                span:first-child {
-                    rotate: 45deg;
-                    transition: all .8s;
-                    transform-origin: 4px 1px;
-                }
 
-                span:last-child {
-                    rotate: -45deg;
-                    transition: all .8s;
-                    transform-origin: 4px 1px;
-                }
-            }
-        }
 
         span {
             position: absolute;
@@ -291,6 +305,8 @@ body {
             height: 2px;
             background: $--dark;
             border-radius: 2px;
+            transition: transform.5s;
+            will-change: transform;
         }
 
         span:first-child {
