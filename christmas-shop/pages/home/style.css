@@ -244,6 +244,7 @@ body {
   z-index: 5;
   cursor: pointer;
   display: none;
+  transition: transform 0.3s;
 }
 @media (max-width: 768px) {
   .header-wrapper .menu-icon {
@@ -257,7 +258,8 @@ body {
   height: 2px;
   background: #181c29;
   border-radius: 2px;
-  transition: opacity 0.25s, transform;
+  transition: transform 0.5s;
+  will-change: transform;
 }
 .header-wrapper .menu-icon span:first-child {
   top: 15px;

@@ -262,6 +262,7 @@ body {
         align-items: center;
         visibility: hidden;
         transition: transform .5s, visibility .5s;
+
     }
 }
 
@@ -291,6 +292,7 @@ body {
         z-index: 5;
         cursor: pointer;
         display: none;
+        transition: transform .3s;
 
         @media (max-width: 768px) {
             display: block;
@@ -305,7 +307,7 @@ body {
             height: 2px;
             background: $--dark;
             border-radius: 2px;
-            transition: transform.5s;
+            transition: transform .5s;
             will-change: transform;
         }
 
