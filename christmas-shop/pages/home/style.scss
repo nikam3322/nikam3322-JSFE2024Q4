@@ -176,13 +176,13 @@ body {
 .header.open .menu-icon {
     span:first-child {
         rotate: 45deg;
-        transition: all .8s;
+        // transition: all .8s;
         transform-origin: 4px 1px;
     }
 
     span:last-child {
         rotate: -45deg;
-        transition: all .8s;
+        // transition: all .8s;
         transform-origin: 4px 1px;
     }
 }
@@ -239,6 +239,8 @@ body {
             }
         }
 
+        
+
         a {
             color: var(--Dark, #181C29);
             text-decoration: none;
@@ -256,7 +258,7 @@ body {
         top: 64px;
         right: -100%;
         background: $--static-white;
-        height: 100vw;
+        height: 100vh;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -292,7 +294,6 @@ body {
         z-index: 5;
         cursor: pointer;
         display: none;
-        transition: transform .3s;
 
         @media (max-width: 768px) {
             display: block;
@@ -307,7 +308,7 @@ body {
             height: 2px;
             background: $--dark;
             border-radius: 2px;
-            transition: transform .5s;
+            transition: all .5s;
             will-change: transform;
         }
 
