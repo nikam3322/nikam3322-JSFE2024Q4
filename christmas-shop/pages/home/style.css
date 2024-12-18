@@ -126,6 +126,9 @@ body {
   padding: 0;
   margin: 0;
 }
+body.lock {
+  overflow: hidden;
+}
 
 .wrapper {
   max-width: 1440px;
@@ -136,16 +139,16 @@ body {
 }
 
 /* header */
-.header.open .header-nav-menu {
+.header-nav-menu.active {
   transform: translateX(-100%);
   visibility: visible;
 }
 
-.header.open .menu-icon span:first-child {
+.menu-icon.active span:first-child {
   rotate: 45deg;
   transform-origin: 4px 1px;
 }
-.header.open .menu-icon span:last-child {
+.menu-icon.active span:last-child {
   rotate: -45deg;
   transform-origin: 4px 1px;
 }

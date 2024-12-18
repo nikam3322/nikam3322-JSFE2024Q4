@@ -1,16 +1,35 @@
-document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("burger").addEventListener("click", function () {
-        document.querySelector(".header").classList.toggle("open")
-    })
-})
 
-    .document.getElementById("menu").addEventListener('click', event => {
-        event._isClickWIthInMenu = true;
+
+
+// burger-menu
+const menu = document.querySelector('.header-nav-menu')
+const menuBtn = document.querySelector('.menu-icon')
+
+const body = document.body;
+
+if (menu && menuBtn) {
+    menuBtn.addEventListener('click', () => {
+        menu.classList.toggle('active')
+        menuBtn.classList.toggle('active')
+        body.classList.toggle('lock')
     })
-    .document.getElementById("burger").addEventListener('click', event => {
-        event._isClickWIthInMenu = true;
+
+    menu.addEventListener('click', e => {
+        if (e.target.classList.contains('header-nav-menu')) {
+            menu.classList.remove('active')
+            menuBtn.classList.remove('active')
+            body.classList.remove('lock')
+        }
     })
-document.body.addEventListener('click', event => {
-    if (event._isClickWIthInMenu) return;
-    document.querySelector(".header".classList.remove("open"))
-});
+
+    menu.querySelectorAll('.header-nav-item-link', '.header-logo').forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.remove('active')
+            menuBtn.classList.remove('active')
+            body.classList.remove('lock')
+        })
+    })
+}
+
+
+// end of burger-menu
