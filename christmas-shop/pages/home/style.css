@@ -476,6 +476,9 @@ body.lock {
   padding: 0rem;
   align-items: center;
   gap: 1.25rem;
+  position: relative;
+  left: 0px;
+  transition: all ease 1s;
 }
 .slider-container-row .slider-row-slider p {
   color: #fff;
@@ -495,29 +498,33 @@ body.lock {
   align-items: center;
   gap: 1.25rem;
 }
-.slider-buttons .button-right button {
+.slider-buttons .button button {
   border: 1px solid #fff;
 }
 @media (hover: hover) {
-  .slider-buttons .button-right button:hover {
+  .slider-buttons .button button:hover {
     cursor: pointer;
     background: #fff;
     transition: 1s;
   }
-  .slider-buttons .button-right button:hover svg {
+  .slider-buttons .button button:hover svg {
     stroke: #ff4646;
     transition: 1s;
   }
 }
-.slider-buttons .button-right button svg {
+.slider-buttons .button button svg {
   stroke: white;
 }
-.slider-buttons .button-left button {
+.slider-buttons .button.inactive button {
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
+.slider-buttons .button.inactive button svg {
+  stroke: rgba(255, 255, 255, 0.4);
+}
 @media (hover: hover) {
-  .slider-buttons .button-left button:hover {
+  .slider-buttons .button.inactive button:hover {
     cursor: initial;
+    background: none;
   }
 }
 .slider-buttons button {

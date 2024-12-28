@@ -244,7 +244,7 @@ body {
             }
         }
 
-        
+
 
         a {
             color: var(--Dark, #181C29);
@@ -556,6 +556,9 @@ body {
         padding: $--Space-0;
         align-items: center;
         gap: $--Space-20;
+        position: relative;
+        left: 0px;
+        transition: all ease 1s;
 
         p {
             color: $--static-white;
@@ -580,7 +583,7 @@ body {
     align-items: center;
     gap: $--Space-20;
 
-    .button-right {
+    .button {
         button {
             border: 1px solid $--static-white;
 
@@ -606,18 +609,22 @@ body {
         }
     }
 
-    .button-left {
+    .button.inactive {
         button {
             border: 1px solid $--static-white-40;
+
+            svg {
+                stroke: $--static-white-40;
+            }
 
             @media (hover: hover) {
                 &:hover {
                     cursor: initial;
+                    background: none;
                 }
             }
+
         }
-
-
     }
 
     button {
