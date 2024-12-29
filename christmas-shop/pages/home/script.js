@@ -51,6 +51,7 @@ function offsetWidth() { //count how many pixels will we mix to the left На с
     } else {
         offset = (1993 - blockWidth) / 6;
     }
+    console.log(windowInnerWidth, blockWidth, offset);
 }
 
 offsetWidth();
@@ -62,16 +63,18 @@ offsetWidth();
 
 
 function inactiveLeftButton() { //проверка на то, отключать ли левую кнопку (при достижении края слайдера левого)
-    if (leftPos == offset) {
+    if (Math.round(leftPos) == Math.round(offset)) {
         LEFT_BUTTON.removeEventListener('click', offsetLeftButton); //отключение слушателя осбытия на кнопке
         LEFT_BUTTON.classList.add("inactive"); //изменение внешнего вида кнопки на неактивную
     }
+    console.log(leftPos, windowInnerWidth, blockWidth, offset);
 }
 
 function inactiveRightButton() {    //проверка на то, отключать ли правую кнопку (при достижении края слайдера левого)
-    if (leftPos + blockWidth == 1993 - offset) {
+    if (Math.round(leftPos + blockWidth) == Math.round(1993 - offset)) {
         RIGHT_BUTTON.classList.add("inactive");
         RIGHT_BUTTON.removeEventListener('click', offsetRightButton);
+        console.log(leftPos, windowInnerWidth, blockWidth, offset);
     }
 }
 
@@ -81,6 +84,7 @@ function offsetLeftButton() {  //уфнкция для слушателя при
     RIGHT_BUTTON.addEventListener('click', offsetRightButton);
     leftPos -= offset;
     sliderLine.style.left = -leftPos + 'px';
+
 
 }
 
@@ -100,7 +104,9 @@ LEFT_BUTTON.addEventListener('click', offsetLeftButton)
 RIGHT_BUTTON.addEventListener('click', offsetRightButton)
 
 
-
+if (sliderLine.style.left == '0px') {
+    LEFT_BUTTON.removeEventListener('click', offsetLeftButton);
+}
 
 
 
@@ -109,7 +115,12 @@ window.addEventListener('resize', function () { //изменение перем�
     console.log("Размер окна изменен");
     windowInnerWidth = document.documentElement.clientWidth;
     blockWidth = document.querySelector(".slider-container-row").clientWidth;
+    sliderLine.style.left = 0 + 'px';
     offsetWidth();
-    // console.log(windowInnerWidth, offset);
+    LEFT_BUTTON.classList.add("inactive");
+    RIGHT_BUTTON.classList.remove("inactive");
+    LEFT_BUTTON.removeEventListener('click', offsetLeftButton);
+    RIGHT_BUTTON.addEventListener('click', offsetRightButton);
+    leftPos = 0;
 });
 
