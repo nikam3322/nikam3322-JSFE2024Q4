@@ -39,13 +39,13 @@ if (menu && menuBtn) {
 
 const LEFT_BUTTON = document.getElementById("button-left");
 const RIGHT_BUTTON = document.getElementById("button-right");
-let leftPos = 0; // offset from the left edge
-let offset = 0; //How much does the slider move with one click
-const sliderLine = document.querySelector(".slider-row-slider");
-let windowInnerWidth = document.documentElement.clientWidth;
-let blockWidth = document.querySelector(".slider-container-row").clientWidth;
+let leftPos = 0; // offset from the left edge, позиция слайдера от левого края 
+let offset = 0; //How much does the slider move with one click, смещение слайдера за один клик
+const sliderLine = document.querySelector(".slider-row-slider"); //сам слайдер
+let windowInnerWidth = document.documentElement.clientWidth;    //ширина окна вся
+let blockWidth = document.querySelector(".slider-container-row").clientWidth;   //видимая ширина блока слайдера
 
-function offsetWidth() { //count ow many pixels will we mix to the left
+function offsetWidth() { //count how many pixels will we mix to the left На сколько пикселей передвигаем за один клик
     if (windowInnerWidth > 768) {
         offset = (1993 - blockWidth) / 3;
     } else {
@@ -53,45 +53,63 @@ function offsetWidth() { //count ow many pixels will we mix to the left
     }
 }
 
-function inactiveLeftButton() {
-    if (leftPos == 0) {
-        LEFT_BUTTON.classList.add("inactive");
-        LEFT_BUTTON.removeEventListener('click', function () { });
-        console.log("pupuprum");
-    }
-}
-
-function inactiveRightButton() {
-    if (leftPos + blockWidth == 1993) {
-        RIGHT_BUTTON.classList.add("inactive");
-        RIGHT_BUTTON.removeEventListener('click', function () { });
-        console.log("rillet");
-    }
-}
-
-
 offsetWidth();
 
-// console.log(windowInnerWidth, offset, leftPos);
 
-RIGHT_BUTTON.addEventListener('click', function () {
+
+
+
+
+
+function inactiveLeftButton() { //проверка на то, отключать ли левую кнопку (при достижении края слайдера левого)
+    if (leftPos == offset) {
+        LEFT_BUTTON.removeEventListener('click', offsetLeftButton); //отключение слушателя осбытия на кнопке
+        LEFT_BUTTON.classList.add("inactive"); //изменение внешнего вида кнопки на неактивную
+        // console.log("pupuprum");
+    }
+}
+
+//перепроверить
+function inactiveRightButton() {    //проверка на то, отключать ли правую кнопку (при достижении края слайдера левого)
+    if (leftPos + blockWidth == 1993 - offset) {
+        RIGHT_BUTTON.classList.add("inactive");
+        RIGHT_BUTTON.removeEventListener('click', offsetRightButton);
+        // console.log("rillet");
+    }
+}
+
+function offsetLeftButton() {  //уфнкция для слушателя при нажатии на левую кнопку
+    inactiveLeftButton();
+    RIGHT_BUTTON.classList.remove("inactive");
+    leftPos -= offset;
+    sliderLine.style.left = -leftPos + 'px';
+
+}
+
+
+function offsetRightButton() {  //функция для слушателя при нажатии на правую кнопку
     LEFT_BUTTON.classList.remove("inactive");
     inactiveRightButton();
     leftPos += offset;
     sliderLine.style.left = -leftPos + 'px';
-})
+
+}
 
 
 
-LEFT_BUTTON.addEventListener('click', function () {
-    leftPos -= offset;
-    inactiveLeftButton();
-    sliderLine.style.left = -leftPos + 'px';
-    // console.log(windowInnerWidth, offset, leftPos);
-})
+// console.log(windowInnerWidth, offset, leftPos);
+
+LEFT_BUTTON.addEventListener('click', offsetLeftButton)
+
+RIGHT_BUTTON.addEventListener('click', offsetRightButton)
 
 
-window.addEventListener('resize', function () {
+
+
+
+
+
+window.addEventListener('resize', function () { //изменение переменной смещения за один клик при изменении размера окна
     console.log("Размер окна изменен");
     windowInnerWidth = document.documentElement.clientWidth;
     blockWidth = document.querySelector(".slider-container-row").clientWidth;
