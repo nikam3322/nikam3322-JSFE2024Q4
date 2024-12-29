@@ -65,22 +65,20 @@ function inactiveLeftButton() { //проверка на то, отключать
     if (leftPos == offset) {
         LEFT_BUTTON.removeEventListener('click', offsetLeftButton); //отключение слушателя осбытия на кнопке
         LEFT_BUTTON.classList.add("inactive"); //изменение внешнего вида кнопки на неактивную
-        // console.log("pupuprum");
     }
 }
 
-//перепроверить
 function inactiveRightButton() {    //проверка на то, отключать ли правую кнопку (при достижении края слайдера левого)
     if (leftPos + blockWidth == 1993 - offset) {
         RIGHT_BUTTON.classList.add("inactive");
         RIGHT_BUTTON.removeEventListener('click', offsetRightButton);
-        // console.log("rillet");
     }
 }
 
 function offsetLeftButton() {  //уфнкция для слушателя при нажатии на левую кнопку
     inactiveLeftButton();
     RIGHT_BUTTON.classList.remove("inactive");
+    RIGHT_BUTTON.addEventListener('click', offsetRightButton);
     leftPos -= offset;
     sliderLine.style.left = -leftPos + 'px';
 
@@ -88,16 +86,14 @@ function offsetLeftButton() {  //уфнкция для слушателя при
 
 
 function offsetRightButton() {  //функция для слушателя при нажатии на правую кнопку
-    LEFT_BUTTON.classList.remove("inactive");
     inactiveRightButton();
+    LEFT_BUTTON.classList.remove("inactive");
+    LEFT_BUTTON.addEventListener('click', offsetLeftButton);
     leftPos += offset;
     sliderLine.style.left = -leftPos + 'px';
 
 }
 
-
-
-// console.log(windowInnerWidth, offset, leftPos);
 
 LEFT_BUTTON.addEventListener('click', offsetLeftButton)
 
