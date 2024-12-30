@@ -252,7 +252,20 @@ body {
             @extend %action-small;
             padding: $--Space-12 $--Space-20;
 
+            @media (max-width: 768px) {
+                font-family: Montserrat;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 152%;
+                /* 36.48px */
+                letter-spacing: 3.84px;
+                text-transform: uppercase;
+            }
+
         }
+
+
     }
 }
 
@@ -263,7 +276,7 @@ body {
         top: 64px;
         right: -100%;
         background: $--static-white;
-        height: 100vh;
+        height: calc(100vh - 64px);
         display: flex;
         justify-content: center;
         align-items: center;

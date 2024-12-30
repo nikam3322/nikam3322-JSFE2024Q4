@@ -206,6 +206,18 @@ body.lock {
   text-decoration: none;
   padding: 0.75rem 1.25rem;
 }
+@media (max-width: 768px) {
+  .header-nav-list li a {
+    font-family: Montserrat;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 152%;
+    /* 36.48px */
+    letter-spacing: 3.84px;
+    text-transform: uppercase;
+  }
+}
 
 @media (max-width: 768px) {
   .header-nav-menu {
@@ -214,7 +226,7 @@ body.lock {
     top: 64px;
     right: -100%;
     background: #fff;
-    height: 100vh;
+    height: calc(100vh - 64px);
     display: flex;
     justify-content: center;
     align-items: center;
