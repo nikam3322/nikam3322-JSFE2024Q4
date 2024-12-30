@@ -29,7 +29,22 @@ if (menu && menuBtn) {
             body.classList.remove('lock')
         })
     })
+
+    document.querySelector(".header-logo").addEventListener('click', function () {
+        menu.classList.remove('active');
+        menuBtn.classList.remove('active');
+        body.classList.remove('lock');
+    })
 }
+
+window.addEventListener('resize', function () {
+    if (document.documentElement.clientWidth > 768) {
+        menu.classList.remove('active');
+        menuBtn.classList.remove('active');
+        body.classList.remove('lock');
+        console.log("pam");
+    }
+});
 
 
 // end of burger-menu
@@ -124,3 +139,4 @@ window.addEventListener('resize', function () { //изменение перем�
     leftPos = 0;
 });
 
+//end of slider
