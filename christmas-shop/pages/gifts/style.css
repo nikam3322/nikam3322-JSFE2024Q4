@@ -106,13 +106,33 @@ body {
   padding: 0;
   margin: 0;
 }
+body.lock {
+  overflow: hidden;
+}
 
 .wrapper {
   max-width: 1440px;
   margin: auto;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
 }
 
 /* header */
+.header-nav-menu.active {
+  transform: translateX(-100%);
+  visibility: visible;
+}
+
+.menu-icon.active span:first-child {
+  rotate: 45deg;
+  transform-origin: 4px 1px;
+}
+.menu-icon.active span:last-child {
+  rotate: -45deg;
+  transform-origin: 4px 1px;
+}
+
 .header-logo {
   display: flex;
   padding: 0.5rem 1.25rem;
@@ -136,6 +156,12 @@ body {
   align-items: center;
   gap: 0.5rem;
   flex-direction: row;
+}
+@media (max-width: 768px) {
+  .header-nav-list {
+    display: flex;
+    flex-direction: column;
+  }
 }
 .header-nav-list li {
   display: flex;
@@ -162,6 +188,11 @@ body {
 .header-nav-list li.active a {
   color: #ff4646;
 }
+@media (max-width: 768px) {
+  .header-nav-list li.active {
+    background: none;
+  }
+}
 @media (hover: hover) {
   .header-nav-list li.active:hover {
     cursor: initial;
@@ -172,8 +203,20 @@ body {
   text-decoration: none;
   padding: 0.75rem 1.25rem;
 }
-.header-nav-list li a.active {
-  color: #ff4646;
+@media (max-width: 768px) {
+  .header-nav-list li a {
+    font-family: Montserrat;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 152%;
+    /* 36.48px */
+    letter-spacing: 3.84px;
+    text-transform: uppercase;
+  }
+  .header-nav-list li a.active {
+    color: #181c29;
+  }
 }
 @media (hover: hover) {
   .header-nav-list li a:hover {
@@ -181,6 +224,22 @@ body {
   }
   .header-nav-list li a.active:hover {
     cursor: initial;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-nav-menu {
+    position: absolute;
+    width: 100%;
+    top: 64px;
+    right: -100%;
+    background: #fff;
+    height: calc(100vh - 64px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    transition: transform 0.5s, visibility 0.5s;
   }
 }
 
@@ -196,11 +255,6 @@ body {
 @media (max-width: 1280px) {
   .header-wrapper {
     padding: 0.75rem 0.5rem;
-  }
-}
-@media (max-width: 768px) {
-  .header-wrapper .header-nav {
-    display: none;
   }
 }
 .header-wrapper .menu-icon {
@@ -237,6 +291,8 @@ body {
   height: 2px;
   background: #181c29;
   border-radius: 2px;
+  transition: all 0.5s;
+  will-change: transform;
 }
 .header-wrapper .menu-icon span:first-child {
   top: 15px;
