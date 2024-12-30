@@ -700,3 +700,21 @@ body {
         }
     }
 }
+
+.go-top {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px 15px;
+    color: black;
+    display: none;
+}
+
+
+
+.go-top:hover {
+    color: #ff43f7;
+}
