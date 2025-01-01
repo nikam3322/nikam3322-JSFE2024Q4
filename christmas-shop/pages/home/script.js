@@ -144,12 +144,14 @@ const hrs = document.getElementById("hrs");
 const min = document.getElementById("min");
 const sec = document.getElementById("sec");
 
-const currentYear = new Date().getFullYear(); //текущий год
+const currentYear = new Date().getUTCFullYear(); //текущий год
 
 const newYear = new Date(`1 Jan ${currentYear + 1} 00:00:00`)   //полная дата следующего года
 
 function countDownTimer() {
     const todayDate = Date.now();   //текущая дата и время в миллисекундах
+    const today = Date.now() - new Date().getTimezoneOffset() * 60 * 1000;
+    console.log(todayDate + "  " + today);
     const gap = newYear - todayDate;    //разница между датой нового года и текущй дато в миллисекундах
 
     const d = Math.floor(gap / 1000 / 60 / 60 / 24);    //вычисление сколько осталось дней до нового года
@@ -157,10 +159,10 @@ function countDownTimer() {
     const m = Math.floor((gap / 1000 / 60) % 60);
     const s = Math.floor((gap / 1000) % 60);
 
-    day.innerHTML = d < 10 ? "0" + d : d;
-    hrs.innerHTML = h < 10 ? "0" + h : h;
-    min.innerHTML = m < 10 ? "0" + m : m;
-    sec.innerHTML = s < 10 ? "0" + s : s;
+    day.innerHTML = d;
+    hrs.innerHTML = h;
+    min.innerHTML = m;
+    sec.innerHTML = s;
 }
 setInterval(countDownTimer, 1000);  //таймер, чтобы функция срабатывала каждую секунду
 
