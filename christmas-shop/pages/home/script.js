@@ -42,7 +42,6 @@ window.addEventListener('resize', function () {
         menu.classList.remove('active');
         menuBtn.classList.remove('active');
         body.classList.remove('lock');
-        console.log("pam");
     }
 });
 
@@ -66,7 +65,6 @@ function offsetWidth() { //count how many pixels will we mix to the left На с
     } else {
         offset = (1993 - blockWidth) / 6;
     }
-    console.log(windowInnerWidth, blockWidth, offset);
 }
 
 offsetWidth();
@@ -82,14 +80,12 @@ function inactiveLeftButton() { //проверка на то, отключать
         LEFT_BUTTON.removeEventListener('click', offsetLeftButton); //отключение слушателя осбытия на кнопке
         LEFT_BUTTON.classList.add("inactive"); //изменение внешнего вида кнопки на неактивную
     }
-    console.log(leftPos, windowInnerWidth, blockWidth, offset);
 }
 
 function inactiveRightButton() {    //проверка на то, отключать ли правую кнопку (при достижении края слайдера левого)
     if (Math.round(leftPos + blockWidth) == Math.round(1993 - offset)) {
         RIGHT_BUTTON.classList.add("inactive");
         RIGHT_BUTTON.removeEventListener('click', offsetRightButton);
-        console.log(leftPos, windowInnerWidth, blockWidth, offset);
     }
 }
 
@@ -127,7 +123,6 @@ if (sliderLine.style.left == '0px') {
 
 
 window.addEventListener('resize', function () { //изменение переменной смещения за один клик при изменении размера окна
-    console.log("Размер окна изменен");
     windowInnerWidth = document.documentElement.clientWidth;
     blockWidth = document.querySelector(".slider-container-row").clientWidth;
     sliderLine.style.left = 0 + 'px';
@@ -140,3 +135,33 @@ window.addEventListener('resize', function () { //изменение перем�
 });
 
 //end of slider
+
+
+// cta timer
+
+const day = document.getElementById("day");
+const hrs = document.getElementById("hrs");
+const min = document.getElementById("min");
+const sec = document.getElementById("sec");
+
+const currentYear = new Date().getFullYear(); //текущий год
+
+const newYear = new Date(`1 Jan ${currentYear + 1} 00:00:00`)   //полная дата следующего года
+
+function countDownTimer() {
+    const todayDate = Date.now();   //текущая дата и время в миллисекундах
+    const gap = newYear - todayDate;    //разница между датой нового года и текущй дато в миллисекундах
+
+    const d = Math.floor(gap / 1000 / 60 / 60 / 24);    //вычисление сколько осталось дней до нового года
+    const h = Math.floor((gap / 1000 / 60 / 60) % 24);
+    const m = Math.floor((gap / 1000 / 60) % 60);
+    const s = Math.floor((gap / 1000) % 60);
+
+    day.innerHTML = d < 10 ? "0" + d : d;
+    hrs.innerHTML = h < 10 ? "0" + h : h;
+    min.innerHTML = m < 10 ? "0" + m : m;
+    sec.innerHTML = s < 10 ? "0" + s : s;
+}
+setInterval(countDownTimer, 1000);  //таймер, чтобы функция срабатывала каждую секунду
+
+// end of cta timer
