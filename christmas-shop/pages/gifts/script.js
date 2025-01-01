@@ -54,13 +54,34 @@ window.addEventListener('resize', function () {
 
 //scroll-to-up button
 
-const goTopBtn = document.querySelector(".go-top");
+// const goTopBtn = document.querySelector(".go-top");
 
-goTopBtn.addEventListener('click', goTop);
+// goTopBtn.addEventListener('click', goTop);
 
-function goTop() {
-    if (window.pageYOffset > 0) {
-        window.scrollBy(0, -75);
-        setTimeout(goTop, 0);
+// function goTop() {
+//     if (window.pageYOffset > 0) {
+//         window.scrollBy(0, -75);
+//         setTimeout(goTop, 0);
+//     }
+// }
+
+
+const offsetGifts = 300;
+const goTop = document.querySelector(".go-top");
+
+const getTop = () => document.documentElement.scrollTop;    //получение текущего уровня прокрутки
+console.log(getTop);
+window.addEventListener('scroll', () => {   //появление кнопки при прокрутке большей чем offsetGifts
+    if (getTop() > offsetGifts) {
+        goTop.classList.add("active");
+    } else {
+        goTop.classList.remove("active");
     }
-}
+})
+
+goTop.addEventListener('click', () => {     //прокрутка на самый верх при клике на кнопку
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    })
+})
