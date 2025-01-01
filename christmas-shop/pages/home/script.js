@@ -146,12 +146,10 @@ const sec = document.getElementById("sec");
 
 const currentYear = new Date().getUTCFullYear(); //текущий год
 
-const newYear = new Date(`1 Jan ${currentYear + 1} 00:00:00`)   //полная дата следующего года
+const newYear = Date.UTC(`1 Jan ${currentYear + 1} 00:00:00`)   //полная дата следующего года
 
 function countDownTimer() {
-    const todayDate = Date.now();   //текущая дата и время в миллисекундах
-    const today = Date.now() - new Date().getTimezoneOffset() * 60 * 1000;
-    console.log(todayDate + "  " + today);
+    const todayDate = new Date() - new Date().getTimezoneOffset() * 60 * 1000;  //текущая дата и время в миллисекундах для Лондона
     const gap = newYear - todayDate;    //разница между датой нового года и текущй дато в миллисекундах
 
     const d = Math.floor(gap / 1000 / 60 / 60 / 24);    //вычисление сколько осталось дней до нового года
