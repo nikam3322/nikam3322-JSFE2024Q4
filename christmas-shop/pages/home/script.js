@@ -164,3 +164,15 @@ function countDownTimer() {
 setInterval(countDownTimer, 1000);  //таймер, чтобы функция срабатывала каждую секунду
 
 // end of cta timer
+
+
+
+
+//modal
+
+fetch('gifts.json')
+    .then(Response => Response.json())
+    .then(data => {
+        console.log(data);
+    })
+    .catch(error => console.log(error))
