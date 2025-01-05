@@ -370,6 +370,7 @@ body.lock {
 }
 .gifts-section .gifts-container .tabs .tab-item.active {
   background: rgba(255, 255, 255, 0.2);
+  transition: 0.5s;
 }
 @media (hover: hover) {
   .gifts-section .gifts-container .tabs .tab-item.active:hover {
@@ -389,13 +390,13 @@ body.lock {
   align-self: stretch;
   flex-wrap: wrap;
 }
-.gifts-section .gifts-container .cards .card.work h4 {
+.gifts-section .gifts-container .cards h4.work {
   color: #4361ff;
 }
-.gifts-section .gifts-container .cards .card.health h4 {
+.gifts-section .gifts-container .cards h4.health {
   color: #06a44f;
 }
-.gifts-section .gifts-container .cards .card.harmony h4 {
+.gifts-section .gifts-container .cards h4.harmony {
   color: #ff43f7;
 }
 .gifts-section .gifts-container .cards .card {

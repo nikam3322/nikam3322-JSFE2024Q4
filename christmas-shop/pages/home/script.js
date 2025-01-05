@@ -1,6 +1,4 @@
 
-
-
 // burger-menu
 const menu = document.querySelector('.header-nav-menu')
 const menuBtn = document.querySelector('.menu-icon')
@@ -170,9 +168,37 @@ setInterval(countDownTimer, 1000);  //таймер, чтобы функция с
 
 //modal
 
+// fetch('gifts.json')
+//     .then(Response => Response.json())
+//     .then(data => {
+//         console.log(data);
+//     })
+//     .catch(error => console.log(error))
+
+// let requestURL = "https://mdn.github.io/learning-area/javascript/oojs/json/superheroes.json";
+// let request = new XMLHttpRequest();
+
+// request.open("GET", requestURL);
+// request.responseType = "json";
+// request.send();
+
+// request.onload = function () {
+//     let superHeroes = request.response;
+//     // populateHeader(superHeroes);
+//     // showHeroes(superHeroes);
+//     console.log(superHeroes);
+//   };
+
+function 
+
+
 fetch('gifts.json')
-    .then(Response => Response.json())
-    .then(data => {
-        console.log(data);
-    })
-    .catch(error => console.log(error))
+    .then(response => response.json())
+    .catch(error => console.error(error))
+    .then(
+        jsonData => console.log(jsonData),
+        console.log('1,2,3'));
+
+
+
+
