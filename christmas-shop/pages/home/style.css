@@ -597,13 +597,13 @@ body.lock {
   align-self: stretch;
   flex-wrap: wrap;
 }
-.best-gifts .best-gifts-cards .card.work h4 {
+.best-gifts .best-gifts-cards h4.work {
   color: #4361ff;
 }
-.best-gifts .best-gifts-cards .card.health h4 {
+.best-gifts .best-gifts-cards h4.health {
   color: #06a44f;
 }
-.best-gifts .best-gifts-cards .card.harmony h4 {
+.best-gifts .best-gifts-cards h4.harmony {
   color: #ff43f7;
 }
 .best-gifts .best-gifts-cards .card {

@@ -189,16 +189,104 @@ setInterval(countDownTimer, 1000);  //таймер, чтобы функция с
 //     console.log(superHeroes);
 //   };
 
-function 
 
+
+
+// 4 random cards
+
+let collection = [];
+let gifts = [];
+let allGifts = [];
+
+const bestGifts = document.getElementById('bestGiftsCards');
 
 fetch('gifts.json')
     .then(response => response.json())
     .catch(error => console.error(error))
-    .then(
-        jsonData => console.log(jsonData),
-        console.log('1,2,3'));
+    .then((data) => {
+        gifts = data;
+        showGifts();
+    })
+
+
+const clearCollection = () => {
+    while (bestGifts.firstChild) {
+        bestGifts.removeChild(cards.firstChild)
+    }
+}
+
+window.onload = () => {
+    collection = allGifts;
+    showGifts();
+    cardCreation();
+}
+
+function shuffleGifts(array) {
+    for (var i = array.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
+    }
+    return array;
+}
 
 
 
 
+let showGifts = () => {
+    allGifts = shuffleGifts(gifts).slice(0, 4);
+}
+
+
+
+
+//Добавление картточек
+let cardCreation = () => {
+    for (let item = 0; item < collection.length; item++) {
+        let card = document.createElement('div');
+        card.className = 'card';
+        bestGifts.appendChild(card);
+
+        let cardImageDiv = document.createElement('div');
+        cardImageDiv.className = 'card-img';
+        card.appendChild(cardImageDiv);
+
+        let cardImage = document.createElement('img');
+        cardImageDiv.appendChild(cardImage);
+
+        let cardText = document.createElement('div');
+        cardText.className = 'card-text';
+        card.appendChild(cardText);
+
+        let cardCategory = document.createElement('h4');
+        cardText.appendChild(cardCategory);
+
+        let cardName = document.createElement('h3');
+        cardText.appendChild(cardName);
+
+        if (collection[item].category === 'For Work') {
+            cardCategory.className = 'work';
+        } else if (collection[item].category === 'For Health') {
+            cardCategory.className = 'health';
+        } else if (collection[item].category === 'For Harmony') {
+            cardCategory.className = 'harmony';
+        }
+
+        //Добавление содержания карточек
+
+        let addContent = () => {
+            cardImage.src = ('../../assets/images/' + collection[item].category + '.png')
+            cardCategory.textContent = collection[item].category;
+            cardName.textContent = collection[item].name;
+        }
+
+        addContent();
+    }
+}
+
+cardCreation();
+
+
+
+// end of 4 random cards

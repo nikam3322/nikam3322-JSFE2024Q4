@@ -184,7 +184,6 @@ let cardCreation = () => {
     for (let item = 0; item < collection.length; item++) {
         let card = document.createElement('div');
         card.className = 'card';
-        // card.className = collection[item].category;
         cards.appendChild(card);
 
         let cardImageDiv = document.createElement('div');
@@ -225,3 +224,5 @@ let cardCreation = () => {
 }
 
 cardCreation();
+
+//end of category switching

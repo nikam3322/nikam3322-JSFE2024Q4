@@ -707,22 +707,16 @@ body {
         flex-wrap: wrap;
 
         //card
-        .card.work {
-            h4 {
-                color: $--tag-purple;
-            }
+        h4.work {
+            color: $--tag-purple;
         }
 
-        .card.health {
-            h4 {
-                color: $--tag-green;
-            }
+        h4.health {
+            color: $--tag-green;
         }
 
-        .card.harmony {
-            h4 {
-                color: $--tag-pink;
-            }
+        h4.harmony {
+            color: $--tag-pink;
         }
 
 
