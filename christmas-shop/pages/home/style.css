@@ -126,13 +126,33 @@ body {
   padding: 0;
   margin: 0;
 }
+body.lock {
+  overflow: hidden;
+}
 
 .wrapper {
   max-width: 1440px;
   margin: auto;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
 }
 
 /* header */
+.header-nav-menu.active {
+  transform: translateX(-100%);
+  visibility: visible;
+}
+
+.menu-icon.active span:first-child {
+  rotate: 45deg;
+  transform-origin: 4px 1px;
+}
+.menu-icon.active span:last-child {
+  rotate: -45deg;
+  transform-origin: 4px 1px;
+}
+
 .header-logo {
   display: flex;
   padding: 0.5rem 1.25rem;
@@ -155,6 +175,12 @@ body {
   align-items: center;
   gap: 0.5rem;
   flex-direction: row;
+}
+@media (max-width: 768px) {
+  .header-nav-list {
+    display: flex;
+    flex-direction: column;
+  }
 }
 .header-nav-list li {
   display: flex;
@@ -180,6 +206,34 @@ body {
   text-decoration: none;
   padding: 0.75rem 1.25rem;
 }
+@media (max-width: 768px) {
+  .header-nav-list li a {
+    font-family: Montserrat;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 152%;
+    /* 36.48px */
+    letter-spacing: 3.84px;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-nav-menu {
+    position: absolute;
+    width: 100%;
+    top: 64px;
+    right: -100%;
+    background: #fff;
+    height: calc(100vh - 64px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    transition: transform 0.5s, visibility 0.5s;
+  }
+}
 
 .header-wrapper {
   display: flex;
@@ -195,11 +249,6 @@ body {
     padding: 0.75rem 0.5rem;
   }
 }
-@media (max-width: 1280px) {
-  .header-wrapper .header-nav {
-    display: none;
-  }
-}
 .header-wrapper .menu-icon {
   display: block;
   width: 40px;
@@ -209,21 +258,9 @@ body {
   cursor: pointer;
   display: none;
 }
-@media (max-width: 1280px) {
+@media (max-width: 768px) {
   .header-wrapper .menu-icon {
     display: block;
-  }
-}
-@media (hover: hover) {
-  .header-wrapper .menu-icon:hover span:first-child {
-    rotate: 45deg;
-    transition: all 0.8s;
-    transform-origin: 4px 1px;
-  }
-  .header-wrapper .menu-icon:hover span:last-child {
-    rotate: -45deg;
-    transition: all 0.8s;
-    transform-origin: 4px 1px;
   }
 }
 .header-wrapper .menu-icon span {
@@ -233,6 +270,8 @@ body {
   height: 2px;
   background: #181c29;
   border-radius: 2px;
+  transition: all 0.5s;
+  will-change: transform;
 }
 .header-wrapper .menu-icon span:first-child {
   top: 15px;
@@ -449,6 +488,9 @@ body {
   padding: 0rem;
   align-items: center;
   gap: 1.25rem;
+  position: relative;
+  left: 0px;
+  transition: all ease 1s;
 }
 .slider-container-row .slider-row-slider p {
   color: #fff;
@@ -468,29 +510,33 @@ body {
   align-items: center;
   gap: 1.25rem;
 }
-.slider-buttons .button-right button {
+.slider-buttons .button button {
   border: 1px solid #fff;
 }
 @media (hover: hover) {
-  .slider-buttons .button-right button:hover {
+  .slider-buttons .button button:hover {
     cursor: pointer;
     background: #fff;
     transition: 1s;
   }
-  .slider-buttons .button-right button:hover svg {
+  .slider-buttons .button button:hover svg {
     stroke: #ff4646;
     transition: 1s;
   }
 }
-.slider-buttons .button-right button svg {
+.slider-buttons .button button svg {
   stroke: white;
 }
-.slider-buttons .button-left button {
+.slider-buttons .button.inactive button {
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
+.slider-buttons .button.inactive button svg {
+  stroke: rgba(255, 255, 255, 0.4);
+}
 @media (hover: hover) {
-  .slider-buttons .button-left button:hover {
+  .slider-buttons .button.inactive button:hover {
     cursor: initial;
+    background: none;
   }
 }
 .slider-buttons button {
@@ -551,13 +597,13 @@ body {
   align-self: stretch;
   flex-wrap: wrap;
 }
-.best-gifts .best-gifts-cards .card.work h4 {
+.best-gifts .best-gifts-cards h4.work {
   color: #4361ff;
 }
-.best-gifts .best-gifts-cards .card.health h4 {
+.best-gifts .best-gifts-cards h4.health {
   color: #06a44f;
 }
-.best-gifts .best-gifts-cards .card.harmony h4 {
+.best-gifts .best-gifts-cards h4.harmony {
   color: #ff43f7;
 }
 .best-gifts .best-gifts-cards .card {
