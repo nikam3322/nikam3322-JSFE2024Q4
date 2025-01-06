@@ -155,15 +155,42 @@ html {
 body {
     padding: 0;
     margin: 0;
+
+    &.lock {
+        overflow: hidden;
+    }
 }
+
 
 .wrapper {
     max-width: 1440px;
     margin: auto;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
 }
 
 
 /* header */
+
+.header-nav-menu.active {
+    transform: translateX(-100%);
+    visibility: visible;
+}
+
+.menu-icon.active {
+    span:first-child {
+        rotate: 45deg;
+        // transition: all .8s;
+        transform-origin: 4px 1px;
+    }
+
+    span:last-child {
+        rotate: -45deg;
+        // transition: all .8s;
+        transform-origin: 4px 1px;
+    }
+}
 
 .header-logo {
     display: flex;
@@ -191,6 +218,11 @@ body {
     gap: $--Space-8;
     flex-direction: row;
 
+    @media (max-width: 768px) {
+        display: flex;
+        flex-direction: column;
+    }
+
     li {
         display: flex;
         align-items: center;
@@ -205,12 +237,14 @@ body {
                 cursor: pointer;
                 background: $--primary-10;
                 transition: 1s;
-    
+
                 a {
                     color: $--primary;
                 }
             }
         }
+
+
 
         a {
             color: var(--Dark, #181C29);
@@ -218,9 +252,43 @@ body {
             @extend %action-small;
             padding: $--Space-12 $--Space-20;
 
+            @media (max-width: 768px) {
+                font-family: Montserrat;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 152%;
+                /* 36.48px */
+                letter-spacing: 3.84px;
+                text-transform: uppercase;
+            }
+
         }
+
+
     }
 }
+
+.header-nav-menu {
+    @media (max-width: 768px) {
+        position: absolute;
+        width: 100%;
+        top: 64px;
+        right: -100%;
+        background: $--static-white;
+        height: calc(100vh - 64px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        visibility: hidden;
+        transition: transform .5s, visibility .5s;
+
+    }
+}
+
+
+
+
 
 .header-wrapper {
     display: flex;
@@ -235,11 +303,6 @@ body {
         padding: $--Space-12 $--Space-8;
     }
 
-    .header-nav {
-        @media (max-width: 1280px) {
-            display: none;
-        }
-    }
 
     .menu-icon {
         display: block;
@@ -250,25 +313,11 @@ body {
         cursor: pointer;
         display: none;
 
-        @media (max-width: 1280px) {
+        @media (max-width: 768px) {
             display: block;
         }
 
-        @media (hover: hover) {
-            &:hover {
-                span:first-child {
-                    rotate: 45deg;
-                    transition: all .8s;
-                    transform-origin: 4px 1px;
-                }
-    
-                span:last-child {
-                    rotate: -45deg;
-                    transition: all .8s;
-                    transform-origin: 4px 1px;
-                }
-            }
-        }
+
 
         span {
             position: absolute;
@@ -277,6 +326,8 @@ body {
             height: 2px;
             background: $--dark;
             border-radius: 2px;
+            transition: all .5s;
+            will-change: transform;
         }
 
         span:first-child {
@@ -518,6 +569,9 @@ body {
         padding: $--Space-0;
         align-items: center;
         gap: $--Space-20;
+        position: relative;
+        left: 0px;
+        transition: all ease 1s;
 
         p {
             color: $--static-white;
@@ -542,7 +596,7 @@ body {
     align-items: center;
     gap: $--Space-20;
 
-    .button-right {
+    .button {
         button {
             border: 1px solid $--static-white;
 
@@ -551,13 +605,13 @@ body {
                     cursor: pointer;
                     background: $--static-white;
                     transition: 1s;
-    
+
                     // button {
                     svg {
                         stroke: $--primary;
                         transition: 1s;
                     }
-    
+
                     // }
                 }
             }
@@ -568,18 +622,22 @@ body {
         }
     }
 
-    .button-left {
+    .button.inactive {
         button {
             border: 1px solid $--static-white-40;
+
+            svg {
+                stroke: $--static-white-40;
+            }
 
             @media (hover: hover) {
                 &:hover {
                     cursor: initial;
+                    background: none;
                 }
             }
+
         }
-
-
     }
 
     button {
@@ -649,22 +707,16 @@ body {
         flex-wrap: wrap;
 
         //card
-        .card.work {
-            h4 {
-                color: $--tag-purple;
-            }
+        h4.work {
+            color: $--tag-purple;
         }
 
-        .card.health {
-            h4 {
-                color: $--tag-green;
-            }
+        h4.health {
+            color: $--tag-green;
         }
 
-        .card.harmony {
-            h4 {
-                color: $--tag-pink;
-            }
+        h4.harmony {
+            color: $--tag-pink;
         }
 
 
@@ -682,7 +734,7 @@ body {
             @media (hover: hover) {
                 &:hover {
                     cursor: pointer;
-    
+
                     .card-text {
                         h3 {
                             color: $--primary;
@@ -998,7 +1050,7 @@ body {
                     &:hover {
                         color: $--primary;
                         transition: 1s;
-    
+
                         svg {
                             stroke: $--primary;
                             transition: 1s;
