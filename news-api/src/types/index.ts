@@ -8,6 +8,16 @@ export interface Source {
     country: string;
 }
 
+export interface NewsItem {
+    author: string | null;
+    title: string;
+    description: string | null;
+    url: string;
+    urlToImage: string | null;
+    publishedAt: string;
+    source: Source;
+}
+
 export interface NewsAPIResponse {
     status: string;
     sources: Source[];
