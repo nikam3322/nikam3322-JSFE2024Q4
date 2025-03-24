@@ -1,7 +1,8 @@
+import { NewsResponse, SourcesResponse } from '../../types/index';
 import AppLoader from './appLoader';
 
 class AppController extends AppLoader {
-    getSources(callback: (data: unknown) => void): void {
+    getSources(callback: (data: SourcesResponse) => void): void {
         super.getResp(
             {
                 endpoint: 'sources',
@@ -10,7 +11,7 @@ class AppController extends AppLoader {
         );
     }
 
-    getNews(e: Event, callback: (data: unknown) => void): void {
+    getNews(e: Event, callback: (data: NewsResponse) => void): void {
         const target = e.target as HTMLElement;
         const newsContainer = e.currentTarget as HTMLElement;
 

@@ -17,7 +17,8 @@ class Loader {
         this.options = options;
     }
 
-    public getResp<T>({ endpoint, options = {} }: GetRespParams,
+    public getResp<T>(
+        { endpoint, options = {} }: GetRespParams,
         callback: Callback<T> = () => {
             console.error('No callback for GET response');
         }
@@ -49,7 +50,7 @@ class Loader {
     private load<T>(method: string, endpoint: string, callback: Callback<T>, options: RequestOptions = {}): void {
         fetch(this.makeUrl(options, endpoint), { method })
             .then(this.errorHandler)
-            .then((res) => res.json())
+            .then((res) => res.json() as Promise<T>)
             .then((data) => callback(data))
             .catch((err) => console.error(err));
     }
