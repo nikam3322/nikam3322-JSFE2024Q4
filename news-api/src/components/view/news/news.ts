@@ -13,7 +13,7 @@ class News {
 
             if (idx % 2) {
                 const newsItem = newsClone.querySelector('.news__item') as HTMLElement;
-                newsItem.classList.add('alt')
+                newsItem.classList.add('alt');
             }
 
             const photoElement = newsClone.querySelector('.news__meta-photo') as HTMLElement;
