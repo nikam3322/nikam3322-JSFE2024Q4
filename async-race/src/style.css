@@ -1,0 +1,35 @@
+.garage-item {
+  display: flex;
+  flex-direction: column;
+}
+.garage-item .garage-item-buttons-title {
+  display: flex;
+  flex-direction: row;
+}
+.garage-item .garage-item-buttons-title button {
+  margin: 10px;
+}
+.garage-item .garage-item-buttons-title p {
+  margin: 10px;
+}
+.garage-item .garage-car-road {
+  display: flex;
+  flex-flow: row;
+  justify-content: space-between;
+}
+.garage-item .garage-car-road .engine-btns {
+  display: flex;
+}
+.garage-item .garage-car-road .engine-btns .garage {
+  padding: 10px;
+  margin: 10px;
+}
+.garage-item .garage-car-road .icon-car {
+  position: absolute;
+}
+.garage-item .road-stripe {
+  overflow: hidden;
+}
+.garage-item .road-stripe p {
+  white-space: nowrap;
+}/*# sourceMappingURL=style.css.map */
