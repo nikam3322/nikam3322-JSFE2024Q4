@@ -1,12 +1,14 @@
 //get cars from garage
 
 import { SVG_CAR, SVG_FLAG } from "../assets/svg";
+import { selectCar } from "./select-car";
 
 function createElement(tag: string, className: string) {
     const el = document.createElement(tag);
     el.classList.add(className);
     return el;
 }
+
 
 export function getCars() {
     fetch('http://127.0.0.1:3000/garage')
@@ -23,6 +25,7 @@ export function getCars() {
                 const garageItemButtonsTitle = createElement('div', 'garage-item-buttons-title');
                 const selectBtn = createElement('button', 'select-btn');
                 selectBtn.innerHTML = 'SELECT';
+                selectBtn.id = data[i].id;
                 const removeBtn = createElement('button', 'remove-btn');
                 removeBtn.innerHTML = 'REMOVE';
                 const titleCar = createElement('p', 'car-title');
@@ -59,6 +62,9 @@ export function getCars() {
                 carSvg?.querySelector('path')?.setAttribute('fill', data[i].color)
 
                 garageList?.appendChild(garageItem);
+
+                selectCar();
+
 
             }
         }

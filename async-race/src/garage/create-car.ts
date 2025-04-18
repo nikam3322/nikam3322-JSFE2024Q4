@@ -1,6 +1,7 @@
 import { getCars } from './get-cars';
 
 export function createCar() {
+
     const createTextValue = (document.getElementById('createText') as HTMLInputElement).value;
     const createColorValue = (document.getElementById('createColor') as HTMLInputElement).value;
     console.log('Название:', createTextValue);
