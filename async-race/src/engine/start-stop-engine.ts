@@ -1,31 +1,43 @@
-let idEngine: number | null = null;
-let statusEngine: string | null = null;
-let selectedAButtonID: number | null = null;
+//Starts or stops engine of specified car, and returns it's actual velocity and distance.
 
-export function startStopEngine(idEngine: number, statusEngine: string) {
-    const url = `http://127.0.0.1:3000/engine?id=${idEngine}&status=${statusEngine}`;
+import { driveCar } from "./drive-mode";
+
+let carId: number | null = null;
+let statusEngine: string | null = null;
+
+export function startStopEngine(carId: number, statusEngine: string) {
+    const url = `http://127.0.0.1:3000/engine?id=${carId}&status=${statusEngine}`;
     fetch(url, {
         method: 'PATCH',
     })
         .then(res => res.json())
-        .then(data => console.log(data))
+        .then(data => {
+            console.log(data)
+            if (statusEngine === 'started') {
+                const carElement = document.getElementById(`svg${carId}`);
+                const garageCarRoad = carElement?.closest('.garage-car-road') as HTMLElement;
+                const distance = garageCarRoad.offsetWidth - 200;
+
+                driveCar(carId, data.velocity, distance);
+            }
+        })
 }
 
+
+
+
 export function setStartEngineListeners() {
-
-
     const garageAButtons = document.querySelectorAll('.garageA');
 
     garageAButtons.forEach((button) => {
 
         button.addEventListener('click', () => {
 
-            const idEngine = button.id;
+            const carId = button.id;
 
-            if (idEngine) {
-                selectedAButtonID = Number(idEngine);
-                console.log('Старт двигателя машины номер:', selectedAButtonID);
-                startStopEngine(selectedAButtonID, 'started');
+            if (carId) {
+                console.log('Старт двигателя машины номер:', carId);
+                startStopEngine(Number(carId), 'started');
             }
         })
     })

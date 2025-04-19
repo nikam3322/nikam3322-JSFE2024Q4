@@ -15,7 +15,8 @@
 .garage-item .garage-car-road {
   display: flex;
   flex-flow: row;
-  justify-content: space-between;
+  justify-content: start;
+  padding-right: 150px;
 }
 .garage-item .garage-car-road .engine-btns {
   display: flex;
@@ -25,8 +26,13 @@
   margin: 10px;
 }
 .garage-item .garage-car-road .icon-car {
+  position: relative;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+.garage-item .garage-car-road .icon-flag {
   position: absolute;
-  left: 200px;
+  right: 150px;
 }
 .garage-item .road-stripe {
   overflow: hidden;

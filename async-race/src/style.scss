@@ -18,7 +18,8 @@
     .garage-car-road {
         display: flex;
         flex-flow: row;
-        justify-content: space-between;
+        justify-content: start;
+        padding-right: 150px;
 
         .engine-btns {
             display: flex;
@@ -30,9 +31,15 @@
         }
 
         .icon-car {
-            position: absolute;
-            left: 200px;
+            position: relative;
+            transition: transform 0.1s linear;
+            will-change: transform;
         }
+        .icon-flag {
+            position: absolute;
+            right: 150px;
+        }
+
     }
 
     .road-stripe {

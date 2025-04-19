@@ -73,14 +73,15 @@ export function getCars(currentPage: number = 1, limit: number = 7) {
                 const engineBtns = createElement('div', 'engine-btns');
                 const garageAButton = createElement('button', 'garageA');
                 garageAButton.innerHTML = 'A';
-                garageAButton.id = data[i].id.toString();
+                garageAButton.id = data[i].id;
                 const garageBButton = createElement('button', 'garageB');
                 garageBButton.innerHTML = 'B';
-                garageBButton.id = data[i].id.toString();
+                garageBButton.id = data[i].id;
                 engineBtns.append(garageAButton, garageBButton);
 
                 const iconCar = createElement('div', 'icon-car');
                 iconCar.innerHTML = SVG_CAR;
+                iconCar.id = 'svg' + data[i].id;
                 const iconFlag = createElement('div', 'icon-flag');
                 iconFlag.innerHTML = SVG_FLAG;
 
