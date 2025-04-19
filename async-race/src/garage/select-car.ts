@@ -1,3 +1,4 @@
+//add EventListeners for selecting car
 export function selectCar() {
 
     const selectButtons = document.querySelectorAll('.select-btn'); 

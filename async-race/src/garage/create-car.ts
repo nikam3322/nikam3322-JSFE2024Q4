@@ -18,11 +18,10 @@ export function createCar() {
         })
     })
         .then(res => res.json())
-        .then(data => getCars())
-        .then(() => {
+        .then(data => {
+            getCars();
             (document.getElementById('createText') as HTMLInputElement).value = '';
             (document.getElementById('createColor') as HTMLInputElement).value = '#000000';
-            getCars();
         });
 
 

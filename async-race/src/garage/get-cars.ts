@@ -2,6 +2,7 @@
 
 import { SVG_CAR, SVG_FLAG } from "../assets/svg";
 import { selectCar } from "./select-car";
+import { setRemoveListeners } from "./remove-car";
 
 function createElement(tag: string, className: string) {
     const el = document.createElement(tag);
@@ -11,7 +12,9 @@ function createElement(tag: string, className: string) {
 
 
 export function getCars() {
-    fetch('http://127.0.0.1:3000/garage')
+    fetch('http://127.0.0.1:3000/garage', {
+        method: 'GET',
+    })
         .then(res => res.json())
         .then(data => {
             const garageList = document.getElementById('garage-list');
@@ -28,6 +31,7 @@ export function getCars() {
                 selectBtn.id = data[i].id;
                 const removeBtn = createElement('button', 'remove-btn');
                 removeBtn.innerHTML = 'REMOVE';
+                removeBtn.id = data[i].id;
                 const titleCar = createElement('p', 'car-title');
                 titleCar.innerHTML = data[i].name;
 
@@ -63,12 +67,14 @@ export function getCars() {
 
                 garageList?.appendChild(garageItem);
 
-                selectCar();
+                // selectCar();
 
 
             }
+            selectCar();
+            setRemoveListeners();
         }
         )
 }
 
-document.addEventListener('DOMContentLoaded', getCars);
+// document.addEventListener('DOMContentLoaded', getCars);
