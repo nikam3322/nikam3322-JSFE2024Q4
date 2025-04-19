@@ -1,4 +1,5 @@
 //get cars from garage
+let carsCount: number | null = null;
 
 import { SVG_CAR, SVG_FLAG } from "../assets/svg";
 import { selectCarListeners } from "./select-car";
@@ -17,6 +18,14 @@ export function getCars() {
     })
         .then(res => res.json())
         .then(data => {
+            //get number of cars in garage
+            carsCount = data.length;
+            const garageTitle = document.getElementById('garage-title');
+            if (garageTitle) {
+                garageTitle.innerHTML = `GARAGE (${carsCount})`;
+            }
+
+            //get cars from garage
             const garageList = document.getElementById('garage-list');
             if (garageList) {
                 garageList.innerHTML = '';
@@ -76,5 +85,3 @@ export function getCars() {
         }
         )
 }
-
-// document.addEventListener('DOMContentLoaded', getCars);
