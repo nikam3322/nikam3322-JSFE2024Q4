@@ -7,6 +7,7 @@ import { selectCarListeners } from "./select-car";
 import { setRemoveListeners } from "./remove-car";
 import { updatePagination } from "./pagination";
 import { setStartEngineListeners } from "../engine/start-stop-engine";
+import { setStopEngineListeners } from "../engine/start-stop-engine";
 
 function createElement(tag: string, className: string) {
     const el = document.createElement(tag);
@@ -109,6 +110,7 @@ export function getCars(currentPage: number = 1, limit: number = 7) {
             setRemoveListeners();
             updatePagination();
             setStartEngineListeners();
+            setStopEngineListeners();
         }
         )
 }
