@@ -5,8 +5,8 @@ let totalPages: number = 1
 import { SVG_CAR, SVG_FLAG } from "../assets/svg";
 import { selectCarListeners } from "./select-car";
 import { setRemoveListeners } from "./remove-car";
-import { updateCar } from "./update-car";
 import { updatePagination } from "./pagination";
+import { setStartEngineListeners } from "../engine/start-stop-engine";
 
 function createElement(tag: string, className: string) {
     const el = document.createElement(tag);
@@ -73,8 +73,10 @@ export function getCars(currentPage: number = 1, limit: number = 7) {
                 const engineBtns = createElement('div', 'engine-btns');
                 const garageAButton = createElement('button', 'garageA');
                 garageAButton.innerHTML = 'A';
+                garageAButton.id = data[i].id.toString();
                 const garageBButton = createElement('button', 'garageB');
                 garageBButton.innerHTML = 'B';
+                garageBButton.id = data[i].id.toString();
                 engineBtns.append(garageAButton, garageBButton);
 
                 const iconCar = createElement('div', 'icon-car');
@@ -105,6 +107,7 @@ export function getCars(currentPage: number = 1, limit: number = 7) {
             selectCarListeners();
             setRemoveListeners();
             updatePagination();
+            setStartEngineListeners();
         }
         )
 }

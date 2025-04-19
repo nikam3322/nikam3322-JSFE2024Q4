@@ -26,6 +26,7 @@
 }
 .garage-item .garage-car-road .icon-car {
   position: absolute;
+  left: 200px;
 }
 .garage-item .road-stripe {
   overflow: hidden;

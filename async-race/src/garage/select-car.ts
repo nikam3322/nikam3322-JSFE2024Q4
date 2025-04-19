@@ -7,6 +7,7 @@ export function selectCarListeners() {
 
 
     selectButtons.forEach((button) => {
+        
         button.addEventListener('click', () => {
             const carId = button.id;
 

@@ -3,7 +3,8 @@ import { getCars } from './garage/get-cars';
 import { createCar } from './garage/create-car';
 import { selectCarListeners } from './garage/select-car';
 import { updateCar } from './garage/update-car';
-import './garage/pagination'
+import './engine/start-stop-engine';
+
 
 
 fetch('http://127.0.0.1:3000/garage')
@@ -29,3 +30,5 @@ document.addEventListener('DOMContentLoaded', () => {
     getCars(1, 7);
     selectCarListeners();
 });
+
+
