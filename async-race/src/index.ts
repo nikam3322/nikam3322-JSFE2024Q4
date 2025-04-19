@@ -1,8 +1,9 @@
 import './style.css';
 import { getCars } from './garage/get-cars';
 import { createCar } from './garage/create-car';
-import { selectCar } from './garage/select-car';
-import { removeCar } from './garage/remove-car';
+import { selectCarListeners } from './garage/select-car';
+import { updateCar } from './garage/update-car';
+
 
 fetch('http://127.0.0.1:3000/garage')
     .then(res => res.json())
@@ -11,14 +12,20 @@ fetch('http://127.0.0.1:3000/garage')
 
 document.addEventListener('DOMContentLoaded', () => {
     getCars();
-    selectCar();
+    selectCarListeners();
 });
 
 //create car button
 document.getElementById('create-btn')?.addEventListener('click', () => {
-    console.log('Клик по кнопке!');
+    console.log('Клик по кнопке Создать!');
     createCar();
 });
 
-//remove car button
+//update car button event listener
+document.getElementById('update-btn')?.addEventListener('click', () => {
+    console.log('Обновление машшины:)');
+    updateCar();
+})
+
+
 

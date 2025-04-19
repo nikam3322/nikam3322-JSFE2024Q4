@@ -1,7 +1,7 @@
 //get cars from garage
 
 import { SVG_CAR, SVG_FLAG } from "../assets/svg";
-import { selectCar } from "./select-car";
+import { selectCarListeners } from "./select-car";
 import { setRemoveListeners } from "./remove-car";
 
 function createElement(tag: string, className: string) {
@@ -71,7 +71,7 @@ export function getCars() {
 
 
             }
-            selectCar();
+            selectCarListeners();
             setRemoveListeners();
         }
         )

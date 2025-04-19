@@ -1,19 +1,25 @@
 //add EventListeners for selecting car
-export function selectCar() {
+let selectedCarId: number | null = null;
 
-    const selectButtons = document.querySelectorAll('.select-btn'); 
+export function selectCarListeners() {
+
+    const selectButtons = document.querySelectorAll('.select-btn');
 
 
     selectButtons.forEach((button) => {
         button.addEventListener('click', () => {
-            const carId = button.id; 
-            
+            const carId = button.id;
+
             if (carId) {
-                
-                const selectedCarId = carId;
+
+                selectedCarId = Number(carId);
                 console.log('Выбрана машина с ID:', selectedCarId);
-                
+
             }
         });
     });
+}
+
+export function getSelectedCarId(): number | null {
+    return selectedCarId;
 }
