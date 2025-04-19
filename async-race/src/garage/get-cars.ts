@@ -1,9 +1,12 @@
 //get cars from garage
 let carsCount: number | null = null;
+let totalPages: number = 1
 
 import { SVG_CAR, SVG_FLAG } from "../assets/svg";
 import { selectCarListeners } from "./select-car";
 import { setRemoveListeners } from "./remove-car";
+import { updateCar } from "./update-car";
+import { updatePagination } from "./pagination";
 
 function createElement(tag: string, className: string) {
     const el = document.createElement(tag);
@@ -12,18 +15,37 @@ function createElement(tag: string, className: string) {
 }
 
 
-export function getCars() {
-    fetch('http://127.0.0.1:3000/garage', {
+export function getCars(currentPage: number = 1, limit: number = 7) {
+    const url = `http://127.0.0.1:3000/garage?_page=${currentPage}&_limit=${limit}`;
+
+    fetch(url, {
         method: 'GET',
     })
-        .then(res => res.json())
-        .then(data => {
+        .then(res => {
             //get number of cars in garage
-            carsCount = data.length;
+            const count = res.headers.get('X-Total-Count');
+            carsCount = count ? Number(count) : 0;
+
+            //get total number of pages
+            totalPages = Math.ceil(carsCount / limit);
+            updatePagination();
+
+            //set number of cars for garage title
             const garageTitle = document.getElementById('garage-title');
             if (garageTitle) {
                 garageTitle.innerHTML = `GARAGE (${carsCount})`;
             }
+
+            //set page number
+            const pageNumber = document.getElementById('page-number');
+            if (pageNumber) {
+                pageNumber.innerHTML = `Page #${currentPage}`;
+            }
+
+
+            return res.json();
+        })
+        .then(data => {
 
             //get cars from garage
             const garageList = document.getElementById('garage-list');
@@ -82,6 +104,15 @@ export function getCars() {
             }
             selectCarListeners();
             setRemoveListeners();
+            updatePagination();
         }
         )
+}
+
+export function getCarsCount() {
+    return carsCount;
+}
+
+export function getTotalPages() {
+    return totalPages;
 }

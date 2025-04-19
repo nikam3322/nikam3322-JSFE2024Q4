@@ -11,25 +11,25 @@
     <div class="wrapper">
         <header class="header">
             <div class="pages-btns">
-                <button class="garage-btn">
+                <button class="garage-btn" id="garage-btn">
                     TO GARAGE
                 </button>
-                <button class="winners-btn">
+                <button class="winners-btn" id="winners-btn">
                     TO WINNERS
                 </button>
             </div>
 
             <div class="create">
-                <input type="text" class="create-input-name" value="" id="createText">
-                <input type="color" class="create-input-color" value="" id="createColor">
+                <input type="text" class="create-input-name" id="createText">
+                <input type="color" class="create-input-color" id="createColor">
                 <button class="create-btn" id="create-btn">
                     CREATE
                 </button>
             </div>
 
             <div class="update">
-                <input type="text" class="update-input-name" value="" id="updateText">
-                <input type="color" class="update-input-color" value="" id="updateColor">
+                <input type="text" class="update-input-name" id="updateText">
+                <input type="color" class="update-input-color" id="updateColor">
                 <button class="update-btn" id="update-btn">
                     UPDATE
                 </button>
@@ -51,6 +51,7 @@
         <main class="main">
             <div class="garage-view">
                 <h1 class="title" id="garage-title">GARAGE</h1>
+                <h2 class="page-number" id="page-number">Page #1</h2>
                 <div class="garage-list" id="garage-list">
                     <!-- <div class="garage-item">
                         <div class="garage-item-buttons-title">
@@ -110,7 +111,14 @@
                         </div>
                     </div> -->
                 </div>
+                <div class="pagination-btns">
+                    <button class="prev-btn" id="prev-btn">PREV</button>
+                    <button class="next-btn" id="next-btn">NEXT</button>
+                </div>
             </div>
+
+            <div class="winners-view"></div>
+
         </main>
     </div>
 </body>
