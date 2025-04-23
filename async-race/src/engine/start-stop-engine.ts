@@ -6,7 +6,7 @@ const carStates: Map<number, { isDriving: boolean, isAtStart: boolean }> = new M
 
 
 export function startStopEngine(carId: number, statusEngine: string) {
-    const url = `http://127.0.0.1:3000/engine?id=${carId}&status=${statusEngine}`;
+    const url = `http://localhost:3000/engine?id=${carId}&status=${statusEngine}`;
     fetch(url, {
         method: 'PATCH',
     })
@@ -47,7 +47,7 @@ export function startStopEngine(carId: number, statusEngine: string) {
                 );
 
 
-                fetch(`http://127.0.0.1:3000/engine?id=${carId}&status=drive`, {
+                fetch(`http://localhost:3000/engine?id=${carId}&status=drive`, {
                     method: 'PATCH',
                 })
                     .then(res => res.json())

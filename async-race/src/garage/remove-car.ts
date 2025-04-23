@@ -3,7 +3,7 @@ import { getCars } from './get-cars';
 
 export function removeCar(id: number) {
 
-    fetch(`http://127.0.0.1:3000/garage/${id}`, {
+    fetch(`http://localhost:3000/garage/${id}`, {
         method: 'DELETE',
     })
         .then(res => res.json())

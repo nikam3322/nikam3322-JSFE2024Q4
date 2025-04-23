@@ -17,7 +17,7 @@ function createElement(tag: string, className: string) {
 
 
 export function getCars(currentPage: number = 1, limit: number = 7) {
-    const url = `http://127.0.0.1:3000/garage?_page=${currentPage}&_limit=${limit}`;
+    const url = `http://localhost:3000/garage?_page=${currentPage}&_limit=${limit}`;
 
     fetch(url, {
         method: 'GET',
