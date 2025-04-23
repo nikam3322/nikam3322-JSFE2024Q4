@@ -7,7 +7,7 @@ export function createCar() {
     console.log('Название:', createTextValue);
     console.log('Цвет:', createColorValue);
 
-    fetch('http://127.0.0.1:3000/garage', {
+    fetch('http://localhost:3000/garage', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

@@ -7,7 +7,7 @@ export function driveCar(carId: number, velocity: number, distance: number, onFi
     const carElement = document.getElementById(`svg${carId}`);
 
     let startTime: number | null = null;
-    const duration = (distance / velocity) * 1000;
+    const duration = (distance / velocity) * 100;
 
     function animate(timestamp: number) {
 

@@ -1,1 +1,1 @@
-fetch('http://127.0.0.1:3000/winners')
+fetch('http://localhost:3000/winners')

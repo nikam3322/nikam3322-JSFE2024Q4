@@ -15,7 +15,7 @@ export function updateCar() {
     console.log('Название:', updateTextValue);
     console.log('Цвет:', updateColorValue);
 
-    fetch(`http://127.0.0.1:3000/garage/${selectedId}`, {
+    fetch(`http://localhost:3000/garage/${selectedId}`, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'
