@@ -24,7 +24,7 @@ export function startStopEngine(carId: number, statusEngine: string) {
                 const velocity = data.velocity;
 
                 carStates.set(carId, { isDriving: true, isAtStart: false });
-                updateButtonStates();
+                // updateButtonStates();
 
                 let allowDrive = true;
 
@@ -41,7 +41,7 @@ export function startStopEngine(carId: number, statusEngine: string) {
                             carStates.set(carId, { isDriving: false, isAtStart: true }); // Вернуть на старт
                             returnCarToStart(carId);
                         }
-                        updateButtonStates();
+                        // updateButtonStates();
                     },
                     () => !allowDrive // если запретили ехать — останавливаем
                 );
@@ -67,7 +67,7 @@ export function startStopEngine(carId: number, statusEngine: string) {
             if (statusEngine === 'stopped') {
                 returnCarToStart(carId);
                 carStates.set(carId, { isDriving: false, isAtStart: true });
-                updateButtonStates();
+                // updateButtonStates();
             }
         })
 }
@@ -94,7 +94,7 @@ export function setStartEngineListeners() {
             }
         })
     })
-    updateButtonStates();
+    // updateButtonStates();
 
 }
 
@@ -113,25 +113,25 @@ export function setStopEngineListeners() {
             }
         })
     })
-    updateButtonStates();
+    // updateButtonStates();
 }
 
 
-function updateButtonStates() {
-    const garageAButtons = document.querySelectorAll('.garageA') as NodeListOf<HTMLButtonElement>;
-    const garageBButtons = document.querySelectorAll('.garageB') as NodeListOf<HTMLButtonElement>;
+// function updateButtonStates() {
+//     const garageAButtons = document.querySelectorAll('.garageA') as NodeListOf<HTMLButtonElement>;
+//     const garageBButtons = document.querySelectorAll('.garageB') as NodeListOf<HTMLButtonElement>;
 
-    garageAButtons.forEach((button) => {
-        const carId = parseInt(button.id);
-        const carState = carStates.get(carId);
+//     garageAButtons.forEach((button) => {
+//         const carId = parseInt(button.id);
+//         const carState = carStates.get(carId);
 
-        button.disabled = !(carState?.isAtStart);
-    });
+//         button.disabled = !(carState?.isAtStart);
+//     });
 
-    garageBButtons.forEach((button) => {
-        const carId = parseInt(button.id);
-        const carState = carStates.get(carId);
+//     garageBButtons.forEach((button) => {
+//         const carId = parseInt(button.id);
+//         const carState = carStates.get(carId);
 
-        button.disabled = carState?.isAtStart ?? true;
-    });
-}
+//         button.disabled = carState?.isAtStart ?? true;
+//     });
+// }
