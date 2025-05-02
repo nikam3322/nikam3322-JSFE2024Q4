@@ -3,9 +3,12 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  entry: './src/authorization-page/index.ts',
+  entry: {
+    auth: './src/authorization-page/index.ts',
+    main: './src/Main-page/index.ts',
+  },
   output: {
-    filename: 'index.js',
+    filename: '[name].bundle.js',
     path: path.resolve(__dirname, 'dist'),
     clean: true,
   },
@@ -32,6 +35,19 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: './src/authorization-page/index.html',
+      filename: 'index.html',
+      chunks: ['auth'],
+    }),
+    new HtmlWebpackPlugin({
+      template: './src/Main-page/index.html',
+      filename: 'main-page.html',
+      chunks: ['main'],
+    }),
+    new CopyPlugin({
+      patterns: [
+        { from: './src/authorization-page/style.css', to: 'style.css' },
+        { from: './src/Main-page/main-style.css', to: 'main-style.css' },
+      ],
     }),
   ],
   devServer: {

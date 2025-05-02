@@ -46,19 +46,15 @@ window.onload = () => {
     const passwordInput = document.getElementById('password') as HTMLInputElement;
     const loginButton = document.getElementById('log-in-btn') as HTMLButtonElement;
 
-    // Подключаем обработчики событий для ввода
     usernameInput.addEventListener('input', () => validateForm(usernameInput, passwordInput, loginButton));
     passwordInput.addEventListener('input', () => validateForm(usernameInput, passwordInput, loginButton));
 
-    // Подключаем обработчики для фокуса
     usernameInput.addEventListener('focus', () => validateForm(usernameInput, passwordInput, loginButton));
     passwordInput.addEventListener('focus', () => validateForm(usernameInput, passwordInput, loginButton));
 
-    // Дополнительно, можно попробовать обработать событие blur (потеря фокуса)
-    // Чтобы не фокусировать поле пароля, если поле username не прошло валидацию
     usernameInput.addEventListener('blur', () => {
         if (!usernameInput.checkValidity()) {
-            usernameInput.focus();  // Это может помочь избежать автоматического переключения фокуса
+            usernameInput.focus();
         }
     });
 };
