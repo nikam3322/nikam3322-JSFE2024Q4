@@ -5,31 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fun Chat</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- <link rel="stylesheet" href="style.css"> -->
 </head>
 
 <body>
-    <main>
+    <main class="main">
         <div class="authorization-block">
-            <div class="username-password-block">
+            <form class="username-password-block">
                 <h2>Authorization</h2>
                 <div class="username-block">
                     <label for="username" class="username-title">Username</label>
-                    <input type="text" id="username" name="username" placeholder="Enter your username" minlength="4">
+                    <input type="text" id="username" name="username" placeholder="Enter your username" minlength="4"
+                        required>
+                    <!-- <div id="username-error" class="error-message"></div> -->
                 </div>
                 <div class="password-block">
                     <label for="password" class="password-title">Password</label>
                     <input type="password" id="password" name="password" placeholder="Enter your password" minlength="8"
                         required>
+                    <!-- <div id="password-error" class="error-message"></div> -->
                 </div>
-            </div>
-            <div class="authorization-btns">
-                <button type="submit" class="log-in-bnt">Log In</button>
-                <button class="info-btn">Info</button>
-            </div>
+                <div class="authorization-btns">
+                    <input type="submit" value="Log In" id="log-in-btn" disabled></input>
+                    <button type="button" class="info-btn">Info</button>
+                </div>
+            </form>
         </div>
     </main>
-    <!-- <script src="../dist/index.js"></script> -->
+    <script src="index.js"></script>
 </body>
 
 </html>

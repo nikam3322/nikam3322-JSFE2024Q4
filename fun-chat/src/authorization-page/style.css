@@ -1,9 +1,9 @@
-main {
+.main {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-main .authorization-block {
+.main .authorization-block {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,23 +12,24 @@ main .authorization-block {
   padding: 20px;
   outline-style: solid;
 }
-main .authorization-block .username-password-block {
+.main .authorization-block .username-password-block {
   display: flex;
   justify-content: center;
   flex-direction: column;
   gap: 16px;
 }
-main .authorization-block .username-password-block h2 {
+.main .authorization-block .username-password-block h2 {
   align-self: center;
 }
-main .authorization-block .username-block,
-main .authorization-block .password-block {
+.main .authorization-block .username-password-block .username-block,
+.main .authorization-block .username-password-block .password-block {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   gap: 10px;
 }
-main .authorization-block button {
+.main .authorization-block .authorization-btns button,
+.main .authorization-block .authorization-btns input {
   padding: 10px;
   margin: 10px;
 }/*# sourceMappingURL=style.css.map */

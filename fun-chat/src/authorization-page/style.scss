@@ -1,4 +1,4 @@
-main {
+.main {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -21,21 +21,29 @@ main {
             h2 {
                 align-self: center;
             }
+
+            .username-block,
+            .password-block {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 10px;
+
+
+            }
+
         }
 
-        .username-block,
-        .password-block {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            gap: 10px;
+        .authorization-btns {
+
+            button,
+            input {
+                padding: 10px;
+                margin: 10px;
+            }
         }
 
 
 
-        button {
-            padding: 10px;
-            margin: 10px;
-        }
     }
 }
