@@ -5,7 +5,7 @@ const CopyPlugin = require('copy-webpack-plugin');
 module.exports = {
   entry: {
     auth: './src/authorization-page/index.ts',
-    main: './src/Main-page/index.ts',
+    main: './src/main-page/main-index.ts',
   },
   output: {
     filename: '[name].bundle.js',
@@ -39,14 +39,15 @@ module.exports = {
       chunks: ['auth'],
     }),
     new HtmlWebpackPlugin({
-      template: './src/Main-page/index.html',
+      template: './src/main-page/main-index.html',
       filename: 'main-page.html',
       chunks: ['main'],
     }),
     new CopyPlugin({
       patterns: [
         { from: './src/authorization-page/style.css', to: 'style.css' },
-        { from: './src/Main-page/main-style.css', to: 'main-style.css' },
+        { from: './src/main-page/main-style.css', to: 'main-style.css' },
+        { from: './src/assets', to: 'assets' },
       ],
     }),
   ],
