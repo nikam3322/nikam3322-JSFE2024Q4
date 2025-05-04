@@ -1,5 +1,6 @@
 {
   "name": "fun-chat",
+  "homepage": "https://rolling-scopes-school.github.io/nikam3322-JSFE2024Q4/fun-chat",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -7,7 +8,9 @@
     "prepare": "husky install",
     "watch": "tsc --watch",
     "build": "webpack",
-    "start": "webpack serve --open --mode development"
+    "start": "webpack serve --open --mode development",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "author": "",
   "license": "ISC",
