@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auth Page</title>
-    <!-- <link rel="stylesheet" href="style.css"> -->
 </head>
 
 <body>
@@ -17,14 +16,13 @@
                     <label for="username" class="username-title">Username</label>
                     <input type="text" id="username" name="username" placeholder="Enter your username" minlength="4"
                         required>
-                    <!-- <div id="username-error" class="error-message"></div> -->
                 </div>
                 <div class="password-block">
                     <label for="password" class="password-title">Password</label>
                     <input type="password" id="password" name="password" placeholder="Enter your password" minlength="8"
                         required>
-                    <!-- <div id="password-error" class="error-message"></div> -->
                 </div>
+                <div id="error-message" class="error-message"></div>
                 <div class="authorization-btns">
                     <input type="submit" value="Log In" id="log-in-btn" disabled></input>
                     <button type="button" class="info-btn">Info</button>
@@ -32,7 +30,7 @@
             </form>
         </div>
     </main>
-    <script src="index.js"></script>
+    <script src="auth.bundle.js"></script>
 </body>
 
 </html>
