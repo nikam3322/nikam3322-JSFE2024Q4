@@ -1,36 +1,178 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auth Page</title>
-<script defer src="auth.bundle.js"></script></head>
+  <meta charset="utf-8">
+  <title>Client-Side Routing</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/black.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/monokai.css">
+
+</head>
 
 <body>
-    <main class="main">
-        <div class="authorization-block">
-            <form class="username-password-block">
-                <h2>Authorization</h2>
-                <div class="username-block">
-                    <label for="username" class="username-title">Username</label>
-                    <input type="text" id="username" name="username" placeholder="Enter your username" minlength="4"
-                        required>
-                </div>
-                <div class="password-block">
-                    <label for="password" class="password-title">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" minlength="8"
-                        required>
-                </div>
-                <div id="error-message" class="error-message"></div>
-                <div class="authorization-btns">
-                    <input type="submit" value="Log In" id="log-in-btn" disabled></input>
-                    <button type="button" class="info-btn">Info</button>
-                </div>
-            </form>
-        </div>
-    </main>
-    <script src="auth.bundle.js"></script>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <h2>Understanding and Implementing Client-Side Routing with Vanilla JavaScript</h2>
+      </section>
+      <section>
+        <section>
+          <h2>What Is Routing?</h2>
+        </section>
+        <section>
+          Routing is the process of navigating from one page or view to another in a web application.
+        </section>
+        <section>
+          It can be done in
+          two main ways:
+          <ol>
+            <li class="fragment">Server-side routing</li>
+            <li class="fragment">Client-side routing</li>
+          </ol>
+        </section>
+
+      </section>
+
+      <section>
+        <section>
+          <h3>Server-side vs Client-side Routing</h3>
+        </section>
+        <section>Server-side routing:
+          <ul>
+            <li class="fragment">user clicks a link</li>
+            <li class="fragment">the browser makes a request to the server</li>
+            <li class="fragment">the server responds</li>
+            <li class="fragment">the browser reloads everything</li>
+          </ul>
+        </section>
+        <section>
+          Client-side routing:
+          <ul>
+            <li class="fragment">update the content dynamically without refreshing the page</li>
+          </ul>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h3>How Client-side Routing Works</h3>
+        </section>
+        <section>In a Single Page App, we load everything — HTML, CSS, and JavaScript — just once, at the beginning. And
+          when you click a link, JavaScript steps in. It updates the URL and shows a new view — without reloading the
+          page.</section>
+      </section>
+
+      <section>
+        <section>
+          <h3>Why Use Client-side Routing?</h3>
+        </section>
+        <section>
+          <ol>
+            <li class="fragment grow">Switching views is much faster</li>
+            <li class="fragment grow">No flashing or reloading</li>
+            <li class="fragment grow">URLs still work</li>
+            <li class="fragment grow">The back and forward buttons still work</li>
+            <li class="fragment grow">We don’t keep asking the server for the same things</li>
+          </ol>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h3>History API </h3>
+          <h3>pushState()</h3>
+        </section>
+
+        <section>The pushState() method lets us change the browser’s address bar without refreshing.</section>
+
+        <section>
+          It takes three arguments:
+          <pre><code data-trim data-noescape class="language-js">
+history.pushState(stateObject, title, newUrl);
+            </code></pre>
+        </section>
+        <section>For examle:
+          <pre><code data-trim data-noescape class="language-js">
+history.pushState({ page: 'about' }, 'About', '/about');
+                </code></pre>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h3>Handling the Back Button — popstate</h3>
+        </section>
+        <section>
+          It takes three arguments:
+          <pre><code data-trim data-noescape class="language-js">
+            window.addEventListener('popstate', (event) => {
+              // Update the UI based on the new state
+            });
+            </code></pre>
+          You listen for this event to detect when the user navigates using the browser controls — and then update your
+          view accordingly.
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h3>More History Tricks</h3>
+        </section>
+        <section>
+          <ol>
+            <li>history.back() means going back one page</li>
+            <li>history.forward() – going forward one page</li>
+            <li>history.go(n) – jumping n steps (like -2 or +1)</li>
+          </ol>
+          <pre><code data-line-numbers data-trim data-noescape class="language-js">
+            window.addEventListener('popstate', (event) => {
+              // Update the UI based on the new state
+            });
+            </code></pre>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h3>Building a Simple Router</h3>
+        </section>
+        <section>
+          <ol>
+            <li>Catch link clicks with JavaScript</li>
+            <li>Stop the page from reloading</li>
+            <li>Use pushState() to update the URL</li>
+            <li>Load the new view using JavaScript</li>
+            <li>Handle popstate for back/forward buttons</li>
+          </ol>
+        </section>
+      </section>
+
+      <section>
+        <ul>
+          <li class="fragment">Routing = moving between views</li>
+          <li class="fragment">Server-side routing reloads the whole page</li>
+          <li class="fragment">Client-side routing updates things in place with JavaScript</li>
+          <li class="fragment">The History API lets us control the URL and browser history</li>
+          <li class="fragment">You can build a simple router with just a few key tools</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Thanks for listening!</h3>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+
+
+  <script>
+    Reveal.initialize({
+      plugins: [RevealHighlight]
+    });
+  </script>
 </body>
 
 </html>
