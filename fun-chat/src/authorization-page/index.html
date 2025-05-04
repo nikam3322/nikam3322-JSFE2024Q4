@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Page</title>
+</head>
+
+<body>
+    <main class="main">
+        <div class="authorization-block">
+            <form class="username-password-block">
+                <h2>Authorization</h2>
+                <div class="username-block">
+                    <label for="username" class="username-title">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" minlength="4"
+                        required>
+                </div>
+                <div class="password-block">
+                    <label for="password" class="password-title">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" minlength="8"
+                        required>
+                </div>
+                <div id="error-message" class="error-message"></div>
+                <div class="authorization-btns">
+                    <input type="submit" value="Log In" id="log-in-btn" disabled></input>
+                    <button type="button" class="info-btn">Info</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="auth.bundle.js"></script>
+</body>
+
+</html>

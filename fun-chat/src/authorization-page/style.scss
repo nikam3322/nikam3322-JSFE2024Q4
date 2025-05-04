@@ -1,0 +1,53 @@
+body {
+    height: 100svh;
+}
+
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .authorization-block {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        outline-style: solid;
+
+        .username-password-block {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+
+            h2 {
+                align-self: center;
+            }
+
+            .username-block,
+            .password-block {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 10px;
+
+
+            }
+
+        }
+
+        .authorization-btns {
+
+            button,
+            input {
+                padding: 10px;
+                margin: 10px;
+            }
+        }
+
+
+
+    }
+}
