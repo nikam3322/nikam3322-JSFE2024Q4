@@ -1,4 +1,8 @@
 {
+  "scripts": {
+  "predeploy": "npm --prefix fun-chat run build",
+  "deploy": "gh-pages -d fun-chat/dist -b gh-pages --dest fun-chat -m 'deploy fun-chat to gh-pages/fun-chat'"
+},
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.31.1",
     "@typescript-eslint/parser": "^8.31.1",
