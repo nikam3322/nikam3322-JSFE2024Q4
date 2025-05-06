@@ -5,4 +5,29 @@
   gap: 20px;
   padding: 20px;
   outline-style: solid;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  outline-style: solid;
+}
+.footer p {
+  margin: 0px;
+}
+.footer a {
+  text-decoration: none;
+}
+.footer .logo {
+  height: 25px;
+}
+
+.infoMessage {
+  display: none;
+  background-color: beige;
+  width: 50vw;
+  padding: 20px;
 }/*# sourceMappingURL=main-style.css.map */
