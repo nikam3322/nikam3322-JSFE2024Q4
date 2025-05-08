@@ -1,6 +1,9 @@
 import './style.scss';
 import { validateForm } from './authorization-page';
 
+
+
+
 const usernameInput = document.getElementById('username') as HTMLInputElement;
 const passwordInput = document.getElementById('password') as HTMLInputElement;
 const loginButton = document.getElementById('log-in-btn') as HTMLButtonElement;
@@ -15,6 +18,10 @@ if (localStorage.getItem('username')) {
 const validate = () => validateForm(usernameInput, passwordInput, loginButton);
 usernameInput.addEventListener('input', validate);
 passwordInput.addEventListener('input', validate);
+
+usernameInput.addEventListener('blur', () => usernameInput.reportValidity());
+passwordInput.addEventListener('blur', () => passwordInput.reportValidity());
+
 
 
 form.addEventListener('submit', (event) => {
@@ -65,6 +72,8 @@ form.addEventListener('submit', (event) => {
             errorMessageDiv.textContent = "Connection error. Try again later.";
             errorMessageDiv.style.display = 'block';
         });
+    } else {
+        form.reportValidity();
     }
 });
 
@@ -73,8 +82,7 @@ const infoBtn = document.getElementById('info-btn');
 const infoMessage = document.getElementById('infoMessage');
 infoBtn?.addEventListener('click', () => {
     if (infoMessage) {
-        const isVisible = infoMessage.style.display === 'flex';
-        infoMessage.style.display = isVisible ? 'none' : 'flex';
+        console.log(infoBtn, infoMessage.classList);
+        infoMessage.classList.toggle('visible');
     }
-
-})
+});
