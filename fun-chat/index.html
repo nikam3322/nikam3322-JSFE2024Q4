@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="Image/x-icon" href="../assets/favicon.ico" rel="icon">
     <title>Auth Page</title>
 <script defer src="auth.bundle.js"></script></head>
 
@@ -25,12 +26,20 @@
                 <div id="error-message" class="error-message"></div>
                 <div class="authorization-btns">
                     <input type="submit" value="Log In" id="log-in-btn" disabled></input>
-                    <button type="button" class="info-btn">Info</button>
+                    <button type="button" class="info-btn" id="info-btn">Info</button>
                 </div>
             </form>
         </div>
+        <div class="infoMessage" id="infoMessage">This is a chat web application with user authentication via
+            WebSocket.
+            It
+            includes an authorization page with validation and error handling, and a main page displaying the logged-in
+            user
+            and supporting message sending. While the core functionality is in place, the application is not fully
+            finished
+            — some features (like full user list handling, persistent sessions, and styling) are still in progress.
+        </div>
     </main>
-    <script src="auth.bundle.js"></script>
 </body>
 
 </html>
