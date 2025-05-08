@@ -92,8 +92,7 @@ const infoBtn = document.getElementById('info-btn');
 const infoMessage = document.getElementById('infoMessage');
 infoBtn?.addEventListener('click', () => {
     if (infoMessage) {
-        const isVisible = infoMessage.style.display === 'flex';
-        infoMessage.style.display = isVisible ? 'none' : 'flex';
+        console.log(infoBtn, infoMessage.classList);
+        infoMessage.classList.toggle('visible');
     }
-
-})
+});
